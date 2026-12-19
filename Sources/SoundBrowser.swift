@@ -237,7 +237,8 @@ extension Surface {
         for t in inactive {box(t.rect,shade)}
         if !onStage {
             let start=layoutMetrics.split+1
-            box(CGRect(x:start,y:rect.maxY+1,width:bounds.width-start,height:bounds.height-Layout.foot-rect.maxY-1),face.alpha(0.47))
+            let top=Double(rect.maxY)+1
+            box(CGRect(x:start,y:top,width:Double(bounds.width)-start,height:Double(bounds.height)-Layout.foot-top),face.alpha(0.47))
         }
         targets.removeAll { target in
             if case .note=target.action { return onStage }
