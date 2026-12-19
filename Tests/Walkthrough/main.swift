@@ -49,8 +49,9 @@ func showNewBank() throws {
     }
     func trial(_ control:Int,_ amount:Double) {
         let zone=surface.targets.first(where:{$0.action == .phraseDial(control)})?.rect ?? CGRect(x:0,y:0,width:200,height:24)
+        let travel=surface.faderTravel(zone)
         surface.editPhrase(Target(rect:zone,action:.phraseDial(control)),
-                           CGPoint(x:zone.minX+amount*zone.width,y:zone.midY),control)
+                           CGPoint(x:travel.minX+amount*travel.width,y:travel.midY),control)
     }
     for frame in 0..<(seconds*fps) {
         let time=Double(frame)/Double(fps)

@@ -162,6 +162,12 @@ class Surface: NSView {
         box(CGRect(x:0,y:y,width:w,height:Layout.foot),paper)
         box(CGRect(x:0,y:y,width:w,height:1),grid)
         let right=w-margin
+        if browser != nil {
+            let status=now<noticeUntil ? notice:hint()
+            label(clipped(status,width:w-margin*2-120,size:12),margin,cy,12,muted)
+            shortcutLegend([(.letter("Space"),m.playing ? "Stop":"Play")],right-80,cy)
+            return
+        }
         button(CGRect(x:right-96,y:cy-12,width:96,height:24),.focus,"Perform",key:.tab,small:true)
         let enter=KeyHint.enter
         enter.draw(right-180,cy,secondary,pressedFace)
@@ -383,7 +389,7 @@ class Surface: NSView {
             }
         }
     }
-    func drawKit(_ kit:Kit,_ lane:Lane,_ row:Int,_ area:CGRect,_ ink:NSColor,_ age:Double) {
+    func drawKit(_ kit:Kit,_ lane:Lane,_ row:Int,_ area:CGRect,_ ink:NSColor,_ age:Double,preview:Bool=false) {
         let dx=area.width/8
         let latest=Int(synthLastDegree(m.sound.core,Int32(row)))%8
         let active=age>=0 && age<0.16 && !feel.reduced
@@ -395,9 +401,10 @@ class Surface: NSView {
             trace.update(row,single,m,self)
             let x=area.minX+dx*Double(i)
             let rect=CGRect(x:x+1,y:area.minY,width:dx-2,height:area.height).aligned
-            let over=m.mode(row)==1 && hover == .pad(row) && rect.contains(feel.pointer ?? .zero)
+            if preview {target(area.column(i,of:8,gap:0),.note(i))}
+            let over=preview ? hover == .note(i):m.mode(row)==1 && hover == .pad(row) && rect.contains(feel.pointer ?? .zero)
             let playing=active && latest==i
-            let touch=m.gestures.values.contains(where:{$0.lane==row && $0.lastNote==i})
+            let touch=m.gestures.values.contains(where:{$0.lane==row && $0.lastNote==i}) || (preview && (held.contains(noteKeys[i].lowercased()) || mouseKey==i))
             let color=playing || touch ? hot:over ? accent:kit[i].level==0 ? grid:ink
             if over || touch {box(rect,accent.alpha(0.08),3)}
             if i>0 {box(CGRect(x:snap(x),y:rect.minY+2,width:1,height:rect.height-17),grid.alpha(0.77))}

@@ -178,7 +178,7 @@ extension Surface {
         hotCell=nil;lastPitch=nil;lastFraction=nil
         menuAll=e.modifierFlags.contains(.option)
         polyEditing=false
-        if browser != nil { browserAction(t.action,e.clickCount>1);return }
+        if browser != nil { browserAction(t.action,e.clickCount>1,fineAdjust:e.modifierFlags.contains(.option));return }
         if designMenu(t) || menu(for:t) { return }
         let option=e.modifierFlags.contains(.option)
         switch t.action {

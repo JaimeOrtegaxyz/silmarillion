@@ -163,7 +163,7 @@ extension Surface {
         }
         return true
     }
-    func browserAction(_ a:Action,_ double:Bool) {
+    func browserAction(_ a:Action,_ double:Bool,fineAdjust:Bool=false) {
         guard let b=browser else {return}
         switch a {
         case .bankGroup(let n):chooseGroup(n)
@@ -180,7 +180,8 @@ extension Surface {
         case .savePhrase:closeBrowser(false);savePhrase()
         case .bankLoad:closeBrowser(false);chooseSample()
         case .phraseDial(let i):
-            if let t=pressed {editPhrase(t,downPoint,i)}
+            if fineAdjust {fineStart=i==0 ? (b.density+1)/2:b.turn}
+            else if let t=pressed {editPhrase(t,downPoint,i)}
         case .instrument:
             browser?.choice = .sample;closeBrowser(true)
         case .play,.bankTransport:m.play()
@@ -223,14 +224,29 @@ extension Surface {
 extension Surface {
     func drawBrowser(_ rect:CGRect) {
         guard let b=browser else {return}
+        // Leave the live transport, the keys and the oscilloscope at full
+        // contrast. A control outside the browser that won't act recedes.
+        let shade=paper.alpha(0.5)
+        if let play=targets.first(where:{$0.action == .play}) {
+            let start=play.rect.maxX+3
+            box(CGRect(x:start,y:0,width:bounds.maxX-start,height:Layout.header-1),shade)
+        }
+        let inactive=targets.filter { t in
+            switch t.action {case .key,.keyTarget,.scale,.export:return true;default:return false}
+        }
+        for t in inactive {box(t.rect,shade)}
+        if !onStage {
+            let start=layoutMetrics.split+1
+            box(CGRect(x:start,y:rect.maxY+1,width:bounds.width-start,height:bounds.height-Layout.foot-rect.maxY-1),face.alpha(0.47))
+        }
         targets.removeAll { target in
             if case .note=target.action { return onStage }
             return target.action != .play
         }
         let compact=rect.width<1040
-        let inset=compact ? 15.0:22.0
-        let rail=max(148,min(194,rect.width*0.163))
-        let split=rect.width-max(254,min(330,round(rect.width*0.258)))
+        let inset=layoutMetrics.inset
+        let rail=round(max(148,min(194,rect.width*0.163)))
+        let split=layoutMetrics.split
         let top=rect.minY+54,base=rect.maxY-44
         let x=rail+inset
         box(rect,paper)
@@ -251,15 +267,12 @@ extension Surface {
         let right=rect.maxX-inset
         let use=CGRect(x:right-127,y:y-15,width:127,height:30)
         button(CGRect(x:use.minX-95,y:use.minY,width:87,height:30),.bankCancel,"Cancel")
-        if b.choice != nil { button(use,.bankUse,b.slot==nil ? (b.phrases ? "Use phrase  ↵":"Use sound  ↵"):"Replace  ↵",true) }
-        else {
-            outline(use,face,grid,6)
-            label(b.phrases ? "Use phrase  ↵":"Use sound  ↵",use.midX,y,13,muted,true,0.5)
-        }
+        let commit=b.slot==nil ? (b.phrases ? "Use phrase":"Use sound"):"Replace"
+        button(use,.bankUse,commit,b.choice != nil,key:.enter,enabled:b.choice != nil)
         let entries=b.entries
         let rowH=min(38.0,(base-top-18)/9)
         for (i,n) in b.groups.enumerated() {
-            let r=CGRect(x:10,y:top+9+rowH*Double(i),width:rail-20,height:rowH-2)
+            let r=CGRect(x:10,y:top+9+rowH*Double(i),width:rail-20,height:rowH-2).aligned
             let item=Action.bankGroup(n),active=n==b.group
             target(r,item)
             if active || hover==item {box(r,active ? white:grid.alpha(0.57),6)}
@@ -273,7 +286,7 @@ extension Surface {
         let dy=detailed ? min(112,(base-top-18)/Double(max(3,(count+1)/2))):min(54,(base-top-18)/Double(max(5,(count+1)/2)))
         for j in 0..<count {
             let i=b.page*16+j,entry=entries[i]
-            let cell=CGRect(x:x+Double(j%2)*(dx+10),y:top+9+Double(j/2)*dy,width:dx,height:dy-3)
+            let cell=CGRect(x:x+Double(j%2)*(dx+10),y:top+9+Double(j/2)*dy,width:dx,height:dy-3).aligned
             let a=Action.bankEntry(i)
             target(cell,a)
             let active=b.index==i && !b.compare
@@ -284,7 +297,8 @@ extension Surface {
                 let point=CGPoint(x:cell.minX+12,y:detailed ? cell.minY+17:cell.midY)
                 polygon([CGPoint(x:point.x-2,y:point.y-4),CGPoint(x:point.x+4,y:point.y),CGPoint(x:point.x-2,y:point.y+4)],accent)
             }
-            let name=clipped(entry.name,width:cell.width-104,size:14)
+            let reserved=entry.name==entry.model ? 0:measure(entry.model,12)+12
+            let name=clipped(entry.name,width:cell.width-reserved-34,size:13,strong:active)
             label(name,cell.minX+23,detailed ? cell.minY+17:cell.midY,13,active ? accent:black,active)
             if entry.name != entry.model {
                 label(entry.model,cell.maxX-11,detailed ? cell.minY+17:cell.midY,12,active ? accent:muted,false,1)
@@ -306,16 +320,17 @@ extension Surface {
             label(b.phrases ? "Save a written row here to use it with another sound.":"Choose Save in Design to reuse a sound.",x+total/2,(top+base)/2+12,13,muted,false,0.5)
         }
         let bottom=base+22
-        label("Tab   Family       ↑ ↓ ← →   Listen       O   Compare       Esc   Cancel",inset,bottom,12,muted)
+        shortcutLegend([(.tab,"Family"),(.letter("↑↓"),"Listen"),(.letter("O"),"Compare"),
+                        (.letter("Esc"),"Cancel")],inset,bottom)
         if b.pages>1 {
-            button(CGRect(x:split-96,y:bottom-13,width:33,height:26),.bankPage(-1),"‹")
-            button(CGRect(x:split-58,y:bottom-13,width:33,height:26),.bankPage(1),"›")
+            button(CGRect(x:split-96,y:bottom-14,width:33,height:28),.bankPage(-1),"‹")
+            button(CGRect(x:split-58,y:bottom-14,width:33,height:28),.bankPage(1),"›")
         }
         if b.phrases {
-            button(CGRect(x:right-157,y:bottom-13,width:157,height:26),.savePhrase,"Save original row…")
+            button(CGRect(x:right-157,y:bottom-14,width:157,height:28),.savePhrase,"Save original row…")
         } else if b.slot==nil {
-            if m.clips[b.row] != nil {button(CGRect(x:right-217,y:bottom-13,width:103,height:26),.instrument(b.row),"Use sample")}
-            button(CGRect(x:right-108,y:bottom-13,width:108,height:26),.bankLoad,"Load audio…")
+            if m.clips[b.row] != nil {button(CGRect(x:right-217,y:bottom-14,width:103,height:28),.instrument(b.row),"Use sample")}
+            button(CGRect(x:right-108,y:bottom-14,width:108,height:28),.bankLoad,"Load audio…")
         }
         let column=CGRect(x:split+inset,y:top+19,width:right-split-inset,height:base-top-38)
         if b.phrases {drawPhrase(column,b)} else {drawCandidate(column,b)}
@@ -329,39 +344,52 @@ extension Surface {
         label(clipped(name,width:r.width-24,size:17),r.minX,r.minY+8,16,black,true)
         let sub=lane.patch.kit != nil ? "Kit  ·  A – K":voice.name+(voice.native ? "  ·  "+lane.design.play.name:"")
         label(sub,r.minX,r.minY+30,13,muted)
-        previewWave.update(b.row,lane,m,self)
-        let area=CGRect(x:r.minX,y:r.minY+49,width:r.width,height:min(127,r.height*0.36))
-        let dx=area.width/Double(previewWave.peaks.count)
-        let trace=NSBezierPath()
-        for (j,v) in previewWave.peaks.enumerated() {
-            let x=area.minX+Double(j)*dx
-            trace.move(to:CGPoint(x:x,y:area.midY-v.y*area.height/2-0.5))
-            trace.line(to:CGPoint(x:x,y:area.midY-v.x*area.height/2+0.5))
+        let area=CGRect(x:r.minX,y:r.minY+49,width:r.width,height:min(145,r.height*0.36)).aligned
+        let color=b.compare ? muted:accent
+        if let kit=lane.patch.kit {
+            drawKit(kit,lane,b.row,area,color,(stillTime ?? now)-last[b.row],preview:true)
+        } else {
+            previewWave.update(b.row,lane,m,self)
+            let dx=area.width/Double(previewWave.peaks.count)
+            let trace=NSBezierPath()
+            for (j,v) in previewWave.peaks.enumerated() {
+                let x=area.minX+(Double(j)+0.5)*dx
+                trace.move(to:CGPoint(x:x,y:area.midY-v.y*area.height/2-0.5))
+                trace.line(to:CGPoint(x:x,y:area.midY-v.x*area.height/2+0.5))
+            }
+            trace.lineWidth=max(0.9,dx)
+            color.setStroke();trace.stroke()
         }
-        trace.lineWidth=max(1,dx)
-        (b.compare ? muted:accent).setStroke();trace.stroke()
         let info:String
-        if let kit=lane.patch.kit {info=kit.slots.prefix(4).map(\.name).joined(separator:"   ")}
-        else if lane.isNative {
+        if let kit=lane.patch.kit {
+            if case .note(let i)=hover {info=noteKeys[i]+"   "+kit.slots[i].name+"  ·  "+kit.slots[i].model.name}
+            else {info="Click a waveform to hear one sound"}
+        } else if lane.isNative {
             let d=lane.design
             info=d.layer>0 ? d.reel.name+"  "+String(Int(d.layer*100))+"%   ·   "+d.harmony.name:d.harmony.name
         } else {info="Original voice"}
         label(clipped(info,width:r.width,size:12),r.minX,area.maxY+19,12,muted)
-        let btn=CGRect(x:r.minX,y:r.maxY-28,width:80,height:28)
-        button(btn,.audition,"Listen")
-        if b.choice != nil {
-            button(CGRect(x:btn.maxX+7,y:btn.minY,width:r.width-87,height:28),.bankCompare,b.compare ? "Original  ✓":"Original  O",b.compare)
+        previewButtons(r,b)
+        if b.compare || m.playing {
+            label(b.compare ? "Hearing the original":"Playing in the pattern",r.minX,r.maxY-48,12,accent)
+        } else {
+            let key=b.slot.map {noteKeys[$0]} ?? "A–K"
+            shortcutLegend([(.letter(key),lane.patch.kit==nil ? "Play this sound":"Play this kit")],r.minX,r.maxY-48)
         }
-        let desc=b.compare ? "Hearing the original":m.playing ? "Playing in the pattern":"A – K   Play this sound"
-        label(desc,r.minX,r.maxY-48,12,m.playing || b.compare ? accent:muted)
+    }
+    private func previewButtons(_ r:CGRect,_ b:SoundBrowser) {
+        let pair=CGRect(x:r.minX,y:r.maxY-28,width:r.width,height:28)
+        if b.phrases {button(pair.column(0,of:2,gap:8),.bankTransport,m.playing ? "Stop":"Play")}
+        else {button(pair.column(0,of:2,gap:8),.audition,"Listen")}
+        button(pair.column(1,of:2,gap:8),.bankCompare,"Original",b.compare,key:.letter("O"),enabled:b.choice != nil)
     }
 }
 
 extension Surface {
     func editPhrase(_ t:Target,_ p:CGPoint,_ i:Int) {
         guard var b=browser,b.phrases,let base=b.base else {return}
-        let x=max(0,min(1,(p.x-t.rect.minX)/t.rect.width))
-        if i==0 { b.density=abs(x-0.5)<0.025 ? 0:2*x-1 }
+        let x=faderValue(p.x,in:t.rect)
+        if i==0 { b.density=fineStart==nil && abs(x-0.5)<0.025 ? 0:2*x-1 }
         else {b.turn=x}
         let choice=Selection.phrase(base.variation(density:b.density,turn:b.turn,seed:m.groove.seed))
         if b.compare || b.choice != choice {
@@ -424,20 +452,12 @@ extension Surface {
             let value=i==0 ? b.density:b.turn
             label(String(Int((value*100).rounded())),r.maxX,y,12,ink,false,1,true)
             let x=i==0 ? 0.5*(1+value):value
-            let rail=CGRect(x:r.minX,y:y+13,width:r.width,height:3)
-            box(rail,grid,1)
+            let rail=CGRect(x:r.minX,y:y+9,width:r.width,height:14)
+            fader(rail,x,.phraseDial(i),centered:i==0,disabled:!active)
             if active {
-                let pos=r.minX+r.width*x
-                let base=i==0 ? r.midX:r.minX
-                box(CGRect(x:min(base,pos),y:rail.minY,width:abs(pos-base),height:3),accent,1)
-                box(CGRect(x:pos-2,y:y+9,width:4,height:11),black,2)
                 target(CGRect(x:r.minX,y:y-8,width:r.width,height:33),.phraseDial(i))
             }
         }
-        let btn=CGRect(x:r.minX,y:r.maxY-29,width:80,height:29)
-        button(btn,.bankTransport,m.playing ? "Stop":"Play")
-        if b.choice != nil {
-            button(CGRect(x:btn.maxX+7,y:btn.minY,width:r.width-87,height:29),.bankCompare,b.compare ? "Original  ✓":"Original  O",b.compare)
-        }
+        previewButtons(r,b)
     }
 }
