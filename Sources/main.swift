@@ -104,6 +104,9 @@ if CommandLine.arguments.contains("--test") {
     try selfTest()
 } else if CommandLine.arguments.contains("--live-test") {
     do { try liveAudioCheck() } catch { print(error.localizedDescription);exit(1) }
+} else if CommandLine.arguments.contains("--layout-test") {
+    _ = NSApplication.shared
+    try checkLayouts()
 } else if CommandLine.arguments.contains("--preview") {
     _ = NSApplication.shared
     try preview()
