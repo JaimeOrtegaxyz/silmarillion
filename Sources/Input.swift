@@ -347,7 +347,8 @@ extension Surface {
             if hypot(p.x-downPoint.x,p.y-downPoint.y)>4 { moved=true }
         case .pad(let i):
             let strip=playSpan(i,t.rect)
-            m.move("mouse",unit((p.x-strip.minX)/strip.width),y,absolute:unit((Double(i)+(p.x-t.rect.minX)/t.rect.width)/4))
+            let across=Double((p.x-t.rect.minX)/t.rect.width)
+            m.move("mouse",unit((p.x-strip.minX)/strip.width),y,absolute:unit((Double(i)+across)/4))
         case .trim(let i,let right):
             let area=padFrames[i].insetBy(dx:12,dy:0)
             let value=unit((p.x-area.minX)/area.width)

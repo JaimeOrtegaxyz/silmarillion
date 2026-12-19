@@ -98,7 +98,7 @@ extension Surface {
             label(String(n+1),rect.midX,top-12,11,now ? hot:hotCell ? accent:muted,j%4==0,0.5,true)
             if notes {
                 for k in 0..<8 {
-                    let cell=CGRect(x:rect.minX+1,y:rect.minY+Double(k)*dy+1,width:dx-2,height:dy-1)
+                    let cell=CGRect(x:Double(rect.minX)+1,y:Double(rect.minY)+Double(k)*dy+1,width:dx-2,height:dy-1)
                     let rowDegree=7-k+(upper && !kit ? 8:0)
                     let degree=lane.cells[n].note ?? (kit ? 0:m.root)
                     let root=kit ? degree%8:degree

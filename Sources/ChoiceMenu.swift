@@ -85,7 +85,9 @@ struct ChoiceMenu {
     func row(_ i:Int)->CGRect {
         let lines=separators.filter { $0>first && $0<=i }.count
         let y=listStart+Double(i-first)*rowHeight+Double(lines)*Self.separator
-        return CGRect(x:frame.minX+Self.inset,y:y,width:frame.width-2*Self.inset-(scrolls ? 6:0),height:rowHeight).aligned
+        let gutter=scrolls ? 6.0:0.0
+        let width=Double(frame.width)-2*Self.inset-gutter
+        return CGRect(x:Double(frame.minX)+Self.inset,y:y,width:width,height:rowHeight).aligned
     }
     func index(at p:CGPoint)->Int? {visible.first { row($0).contains(p) }}
     mutating func focus(_ i:Int) {

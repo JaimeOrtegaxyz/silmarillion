@@ -129,7 +129,7 @@ extension Surface {
         }
         for i in 0..<4 {
             let l=m.effective(i),v=l.voice,src=m.effective(v.source)
-            let row=CGRect(x:r.minX,y:content.minY+Double(i)*content.height/4,width:r.width,height:content.height/4).aligned
+            let row=CGRect(x:Double(r.minX),y:Double(content.minY)+Double(i)*Double(content.height)/4,width:Double(r.width),height:Double(content.height)/4).aligned
             let mid=row.midY
             rows[i]=row
             let chosen=i==selected
