@@ -8,9 +8,9 @@ extension Surface {
             button(CGRect(x:r.midX-77,y:r.midY+2,width:154,height:30),.instrument(selected),"Browse sounds",true)
             return
         }
-        segmented(CGRect(x:r.minX,y:r.minY+1,width:min(354,r.width*0.56),height:27),
+        segmented(CGRect(x:r.minX,y:r.minY+1,width:min(354,r.width*0.56),height:28),
                   Motion.allCases.map(\.name),axis.rawValue) { .curve($0) }
-        button(CGRect(x:r.maxX-61,y:r.minY+1,width:61,height:27),.resetCurve,"Clear")
+        button(CGRect(x:r.maxX-61,y:r.minY+1,width:61,height:28),.resetCurve,"Clear")
         let points=lane.motion?[axis.rawValue] ?? [:], values=lane.curve(axis)
         let top=r.minY+54,h=r.height-62
         let left=r.minX+42,dx=(r.width-42)/16

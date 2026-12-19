@@ -4,8 +4,8 @@ extension Surface:NSDraggingSource {
     func takes(_ r:CGRect) {
         let x=r.minX,w=r.width,y=r.minY
         let width=min(230,w*0.3)
-        button(CGRect(x:x,y:y+6,width:width,height:27),.browseTakes,"Saved takes",false,true)
-        button(CGRect(x:r.maxX-84,y:y+6,width:84,height:27),.revealTake,"Show files")
+        button(CGRect(x:x,y:y+6,width:width,height:28),.browseTakes,"Saved takes",false,true)
+        button(CGRect(x:r.maxX-84,y:y+6,width:84,height:28),.revealTake,"Show files")
         guard let take=selectedTake else {
             label("Keep the phrase you just heard",r.midX,r.midY-13,17,black,true,0.5)
             label("Press C to catch recent bars, including the live ending.",r.midX,r.midY+16,13,muted,false,0.5)
@@ -17,8 +17,8 @@ extension Surface:NSDraggingSource {
         let duration=String(format:"%.2f s",seconds)
         let tempo=take.info.constantTempo ? "\(take.info.bpm) bpm":"variable"
         label(duration+"  ·  "+tempo,x+width+14,y+20,12,muted,false,0,true)
-        button(CGRect(x:r.maxX-227,y:y+6,width:62,height:27),.takeAudio,"WAV")
-        button(CGRect(x:r.maxX-158,y:y+6,width:62,height:27),.takeMIDI,"MIDI")
+        button(CGRect(x:r.maxX-227,y:y+6,width:62,height:28),.takeAudio,"WAV")
+        button(CGRect(x:r.maxX-158,y:y+6,width:62,height:28),.takeMIDI,"MIDI")
         let wave=CGRect(x:x,y:y+44,width:w,height:r.height-94)
         target(wave,.trimTake)
         box(wave,black,5)
@@ -48,15 +48,15 @@ extension Surface:NSDraggingSource {
             box(CGRect(x:x+w*current,y:wave.minY,width:1.5,height:wave.height),white)
         }
         let bottom=r.maxY-35
-        button(CGRect(x:x,y:bottom,width:78,height:29),.playTake,playing ? "Stop":"Listen",playing)
+        button(CGRect(x:x,y:bottom,width:78,height:28),.playTake,playing ? "Stop":"Listen",playing)
         if cut != nil {
-            button(CGRect(x:x+87,y:bottom,width:85,height:29),.saveCut,"Keep cut")
+            button(CGRect(x:x+87,y:bottom,width:85,height:28),.saveCut,"Keep cut")
             label("Double-click to reset",x+182,bottom+14,11,muted)
         } else {
             label(clipped(take.info.title,width:w-399,size:12),x+91,bottom+14,12,muted)
         }
-        button(CGRect(x:r.maxX-290,y:bottom,width:133,height:29),.printTake,"Print to section",false,true)
-        button(CGRect(x:r.maxX-149,y:bottom,width:149,height:29),.putTake,"Sample on pad",false,true)
+        button(CGRect(x:r.maxX-290,y:bottom,width:133,height:28),.printTake,"Print to section",false,true)
+        button(CGRect(x:r.maxX-149,y:bottom,width:149,height:28),.putTake,"Sample on pad",false,true)
     }
     func editRange(_ t:Target,_ p:CGPoint,begin:Bool) {
         guard let take=selectedTake else { return }

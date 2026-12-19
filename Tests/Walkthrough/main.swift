@@ -163,7 +163,6 @@ func showNewBank() throws {
                 let hits=synthHit(m.sound.core,Int32(i))
                 if hits != surface.counts[i] {surface.last[i]=time;surface.counts[i]=hits}
             }
-            _=surface.feel.advance(time,surface.hover)
             try autoreleasepool {try paint(frame)}
         }
     }
@@ -295,7 +294,6 @@ for frame in 0..<(26*fps) {
         let hits=synthHit(m.sound.core,Int32(i))
         if hits != surface.counts[i] {surface.last[i]=time;surface.counts[i]=hits}
     }
-    _=surface.feel.advance(time,surface.hover)
     try autoreleasepool { try paint(frame) }
 }
 try Wave.data(audio).write(to:root.appendingPathComponent("Performance.wav"))

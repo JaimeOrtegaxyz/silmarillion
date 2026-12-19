@@ -25,22 +25,21 @@ extension Surface {
     func stage(_ margin:Double,_ time:Double) {
         let w=bounds.width,h=bounds.height
         let gap=12.0, width=(w-2*margin-3*gap)/4
-        let y=60+margin, height=floor((h-215)*0.66)
+        let y=Layout.header+margin, height=floor((h-215)*0.66)
         let pos=Int(m.position)
         for i in 0..<4 {
-            let r=CGRect(x:margin+Double(i)*(width+gap),y:y,width:width,height:height)
+            let r=CGRect(x:margin+Double(i)*(width+gap),y:y,width:width,height:height).aligned
             drawPad(i,r,time)
             let lane=m.effective(i)
             let step=lane.index(pos,m.origin)
             let page=step/16
-            let cellW=width/16
+            let strip=CGRect(x:r.minX,y:r.maxY+10,width:r.width,height:13)
             for j in 0..<16 {
                 let n=16*page+j
-                let x=r.minX+cellW*Double(j)
                 let on=n<lane.length && lane.has(n)
                 let active=m.playing && step==n
                 let ink=active ? hot:on && !lane.voice.muted ? (selected==i ? accent:black):grid
-                let cell=CGRect(x:x,y:r.maxY+10,width:cellW-2,height:n<lane.length ? 13:2)
+                let cell=strip.column(j,of:16,gap:2).height(n<lane.length ? 13:2)
                 box(cell,ink,1)
             }
             let caption=m.solo==i ? "Solo":lane.voice.muted ? "Muted":"\(lane.count) / \(lane.length)"
@@ -55,16 +54,20 @@ extension Surface {
         let area=CGRect(x:margin,y:top,width:w-margin*2,height:h-top-109)
         historyDisplay(area)
         let bottom=h-87
-        button(CGRect(x:margin,y:bottom,width:91,height:30),.focus,"⇥   Editor")
-        button(CGRect(x:margin+101,y:bottom,width:110,height:30),.wide,"Full width   U",widePad)
+        button(CGRect(x:margin,y:bottom,width:91,height:30),.focus,"Editor",key:.tab)
+        button(CGRect(x:margin+99,y:bottom,width:112,height:30),.wide,"Full width",widePad,key:.letter("U"))
         let cx=w/2-174
         segmented(CGRect(x:cx,y:bottom,width:254,height:30),Machine.modes,m.mode(selected)) { .mode($0) }
         button(CGRect(x:cx+264,y:bottom,width:93,height:30),.blendTarget,"To "+sections[m.blendSection],false,true)
-        button(CGRect(x:w-margin-182,y:bottom,width:80,height:30),.commit,"Keep    V")
-        button(CGRect(x:w-margin-94,y:bottom,width:94,height:30),.freeze,"⇧ Repeat",m.repeating)
-        let message=now<noticeUntil ? notice:track ? hint():"T   Trackpad     /     L   Link     /     B   Blend     /     Z   Mute     /     X   Solo"
-        label(clipped(message,width:w-260,size:12),margin,h-25,12,muted)
-        label("C   Catch     /     Esc   Release",w-margin,h-25,12,muted,false,1)
+        button(CGRect(x:w-margin-182,y:bottom,width:82,height:30),.commit,"Keep",key:.letter("V"))
+        button(CGRect(x:w-margin-92,y:bottom,width:92,height:30),.freeze,"Repeat",m.repeating,key:.shift)
+        if now<noticeUntil || track {
+            label(clipped(now<noticeUntil ? notice:hint(),width:w-260,size:12),margin,h-25,12,muted)
+        } else {
+            shortcutLegend([(.letter("T"),"Trackpad"),(.letter("L"),"Link"),(.letter("B"),"Blend"),
+                            (.letter("Z"),"Mute"),(.letter("X"),"Solo")],margin,h-25)
+        }
+        shortcutLegend([(.letter("C"),"Catch"),(.letter("Esc"),"Release")],w-margin-162,h-25)
     }
     private func historyDisplay(_ r:CGRect) {
         box(r,black,7)

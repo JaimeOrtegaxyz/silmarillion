@@ -1,121 +1,164 @@
 import AppKit
 
 extension Surface {
+    // Typeset the navigation before allocating controls. The controls shrink
+    // to icon variants only when the labels would run into the page strip.
     func drawEditor(_ r:CGRect) {
-        let widths=r.width<735 ? [47.0,47,49,56,53,43,47]:[55.0,55,57,63,64,50,56]
+        let bar=CGRect(x:r.minX,y:r.minY,width:r.width,height:30)
+        let compact=r.width<730
+        let size=compact ? 12.0:13.0
+        let spacing=compact ? 13.0:r.width<835 ? 16:20
         var x=r.minX
-        for (n,tab) in Editor.allCases.enumerated() {
-            let area=CGRect(x:x,y:r.minY,width:widths[n],height:29)
-            target(area,.tab(tab))
-            if tab==editor || hover == .tab(tab) { box(area,tab==editor ? black:face,5) }
-            label(tab.name,area.midX,area.midY,r.width<735 ? 12:13,tab==editor ? white:muted,true,0.5)
+        for tab in Editor.allCases {
+            let name=tab.name,w=ceil(measure(name,size,true))
+            let rect=CGRect(x:x,y:bar.minY,width:w,height:bar.height)
+            let a=Action.tab(tab)
+            target(rect.insetBy(dx:-spacing/2,dy:0),a)
+            if editor==tab {
+                box(CGRect(x:x,y:bar.maxY-2,width:w,height:2),black,1)
+            }
+            let ink=editor==tab ? black:isOver(a) ? accent:muted
+            label(name,x,bar.midY,size,ink,true)
             if tab == .takes && selectedTake != nil && editor != tab {
-                dot(CGPoint(x:area.maxX-3,y:area.minY+6),2.5,accent)
+                dot(CGPoint(x:rect.maxX+4,y:rect.minY+7),2,accent)
             }
-            x+=widths[n]+1
+            x+=w+spacing
         }
-        if editor == .notes || editor == .shape || editor == .motion || editor == .design {
-            button(CGRect(x:x+3,y:r.minY+1,width:42,height:27),.laneMenu,padKeys[selected],false,true)
-            if editor == .notes && m.lanes[selected].patch.kit==nil {
-                button(CGRect(x:x+50,y:r.minY+1,width:65,height:27),.upper,upper ? "9 – 16":"1 – 8",upper)
-            } else if editor == .shape {
-                button(CGRect(x:x+50,y:r.minY+1,width:88,height:27),.field,parameter.name,false,true)
-            }
-        }
-        if editor == .steps || editor == .notes || editor == .shape || editor == .motion {
-            let mini=r.width<780
-            let pw=mini ? 23.0:27.0
-            let start=r.maxX-4*pw-(mini ? 31:74)
-            if r.width>832 { label("Page",start-10,r.minY+14,12,muted,false,1) }
+        let y=bar.minY+1
+        let field=Layout.field
+        func control(_ x:Double,_ width:Double)->CGRect {CGRect(x:x,y:y,width:width,height:field)}
+        let paged=editor == .steps || editor == .notes || editor == .shape || editor == .motion
+        var trailing=r.maxX
+        if paged {
+            let remaining=trailing-x
+            let mini=remaining<385
+            let pw=mini ? 21.0:25.0
+            let fw=mini ? 30.0:67.0
+            let start=trailing-fw-8-4*pw
+            let pages=control(start,4*pw)
             for j in 0...3 {
-                let rect=CGRect(x:start+pw*Double(j),y:r.minY+1,width:pw-2,height:27)
+                let rect=pages.column(j,of:4,gap:0)
                 let written=m.lanes.contains { $0.length>16*j }
+                let active=j==page
                 target(rect,.page(j))
-                if j==page || hover == .page(j) { box(rect,j==page ? wash:face,4) }
-                label(String(j+1),rect.midX,rect.midY,12,j==page ? accent:written ? black:muted,true,0.5,true)
+                if active || isOver(.page(j)) {box(rect.insetBy(dx:1,dy:1),active ? wash:face,5)}
+                label(String(j+1),rect.midX,rect.midY,12,active ? accent:written ? black:muted,active,0.5,true)
                 if m.playing && m.partBar%4==j {
-                    box(CGRect(x:rect.minX+6,y:rect.maxY-3,width:rect.width-12,height:2),hot,1)
+                    box(CGRect(x:rect.midX-3,y:rect.maxY-4,width:6,height:2),hot,1)
                 }
             }
-            button(CGRect(x:start+4*pw+3,y:r.minY+1,width:mini ? 28:71,height:27),.follow,mini ? "→":"Follow",follow)
-            if editor == .steps {
-                let small=start-x<183
-                button(CGRect(x:x+6,y:r.minY+1,width:73,height:27),.phrases,"Phrases")
-                if small {button(CGRect(x:x+84,y:r.minY+1,width:38,height:27),.rowMenu,"•••")}
-                else {button(CGRect(x:x+85,y:r.minY+1,width:91,height:27),.rowMenu,"Row edits",false,true)}
-            }
-            if editor == .shape && start-x>207 {
-                button(CGRect(x:x+145,y:r.minY+1,width:52,height:27),.resetField,"Reset")
-            }
-        } else if editor == .design {
-            button(CGRect(x:r.maxX-148,y:r.minY+1,width:148,height:27),.instrument(selected),clipped(m.name(selected),width:110,size:13),false,true)
-        } else if editor == .form {
-            label("\(m.totalBars) bars",r.maxX-98,r.minY+14,13,muted,false,1)
-            button(CGRect(x:r.maxX-87,y:r.minY,width:87,height:28),.chain,m.chain ? "Chain on":"Chain off",m.chain)
-        } else {
-            button(CGRect(x:r.maxX-227,y:r.minY,width:132,height:28),.takeLength,
-                   takeBars==0 ? "Recent audio":"Last \(takeBars) bar"+(takeBars==1 ? "":"s"),false,true)
-            button(CGRect(x:r.maxX-88,y:r.minY,width:88,height:28),.take,"Catch   C",true)
+            button(control(trailing-fw,fw),.follow,mini ? "→":"Follow",follow)
+            trailing=start-8
         }
-        let body=CGRect(x:r.minX,y:r.minY+35,width:r.width,height:r.height-35)
+        let origin=x
+        func next(_ w:Double)->CGRect {defer {x+=w+6};return control(x,w)}
         switch editor {
-        case .steps: sequencer(body)
-        case .notes,.shape: detail(body)
-        case .motion: curves(body)
-        case .design: workshop(body)
-        case .form: arrangement(body)
-        case .takes: takes(body)
+        case .steps:
+            button(next(76),.phrases,"Phrases")
+            if trailing-x>=98 {button(next(98),.rowMenu,"Row edits",false,true)}
+            else {button(next(34),.rowMenu,"•••")}
+        case .notes,.shape,.motion,.design:
+            button(next(42),.laneMenu,padKeys[selected],false,true)
+            if editor == .notes && m.lanes[selected].patch.kit==nil {
+                button(next(68),.upper,upper ? "9 – 16":"1 – 8",upper)
+            } else if editor == .shape {
+                button(next(93),.field,parameter.name,false,true)
+                if trailing-x>=60 {button(next(60),.resetField,"Reset")}
+            } else if editor == .design {
+                button(control(trailing-148,148),.instrument(selected),m.name(selected),false,true)
+            }
+        case .form:
+            label("\(m.totalBars) bars",r.maxX-103,bar.midY,13,muted,false,1)
+            button(control(r.maxX-89,89),.chain,m.chain ? "Chain on":"Chain off",m.chain)
+        case .takes:
+            button(control(r.maxX-225,129),.takeLength,
+                   takeBars==0 ? "Recent audio":"Last \(takeBars) bar"+(takeBars==1 ? "":"s"),false,true)
+            button(control(r.maxX-88,88),.take,"Catch",true,key:.letter("C"))
+        }
+        if paged && trailing-x>49 {label("Page",trailing,bar.midY,12,muted,false,1)}
+        if x>origin {box(CGRect(x:origin-spacing/2,y:bar.midY-8,width:1,height:16),grid)}
+        let top=bar.maxY+8
+        let body=CGRect(x:r.minX,y:top,width:r.width,height:r.maxY-top)
+        switch editor {
+        case .steps:sequencer(body)
+        case .notes,.shape:detail(body)
+        case .motion:curves(body)
+        case .design:workshop(body)
+        case .form:arrangement(body)
+        case .takes:takes(body)
         }
     }
+
     func sequencer(_ r:CGRect) {
-        let x=r.minX, y=r.minY, h=(r.height-30)/4
-        let a=x+94
-        let ctrlX=r.maxX-146
-        let gap=r.width<690 ? 3.0:5.0
-        let dx=(ctrlX-a-13-gap*3)/16
-        let pos=Int(m.position), origin=m.origin
-        for j in 0..<16 {
-            let mid=a+dx*(Double(j)+0.5)+Double(j/4)*gap
-            let focus=feel.lift*exp(-pow((Double(j)-feel.highlight)/1.15,2))
-            let current=m.playing && pos%16==j
-            let color:NSColor=current ? hot:focus>0.5 ? accent:j%4==0 ? black:muted
-            let tick=(j%4==0 ? 5.0:2.0)+focus*4
-            box(CGRect(x:mid-0.8,y:y+26-tick,width:1.6,height:tick),color)
-            label(String(j+1+page*16),mid,y+11-focus*2,11,color,j%4==0 || current,0.5,true)
+        let compact=r.width<710
+        let labelWidth=compact ? 94.0:110.0
+        let numbers=compact ? 135.0:154.0
+        let header=27.0
+        let content=CGRect(x:r.minX,y:r.minY+header,width:r.width,height:r.height-header)
+        let columns=CGRect(x:r.maxX-numbers,y:r.minY,width:numbers,height:r.height)
+        let gridX=r.minX+labelWidth
+        let spacing=compact ? 10.0:14.0
+        let gridW=columns.minX-spacing-gridX
+        let gutter=compact ? 4.0:6.0
+        let cellGap=compact ? 2.0:3.0
+        let stepWidth=(gridW-3*gutter)/16
+        let pos=Int(m.position),origin=m.origin
+        let labelY=r.minY+11
+        func stepColumn(_ j:Int,_ row:CGRect)->CGRect {
+            let x=gridX+stepWidth*Double(j)+gutter*Double(j/4)
+            return CGRect(x:x,y:row.minY,width:stepWidth,height:row.height).aligned
         }
-        label("Voice",x+3,y+13,12,muted)
+        func control(_ j:Int,_ y:Double)->CGRect {
+            let col=columns.column(j,of:3,gap:compact ? 5:7)
+            return CGRect(x:col.minX,y:y-14,width:col.width,height:28).aligned
+        }
+        let highlight:Int?
+        if case .step(_,let j)=hover,picker==nil {highlight=j%16} else {highlight=nil}
+        label("Voice",r.minX+2,labelY,12,muted)
+        for j in 0..<16 {
+            let col=stepColumn(j,r)
+            let current=m.playing && pos%16==j
+            let color=current ? hot:highlight==j ? accent:j%4==0 ? secondary:muted
+            label(String(j+1+page*16),col.midX,labelY,11,color,j%4==0 || current,0.5,true)
+            if current || j==highlight {
+                box(CGRect(x:col.minX+3,y:r.minY+21,width:col.width-6,height:2),color,1)
+            }
+        }
         for (n,text) in ["Steps","Hits","Shift"].enumerated() {
-            label(text,ctrlX+22+Double(n)*51,y+13,12,muted,false,0.5)
+            label(text,control(n,0).midX,labelY,12,muted,false,0.5)
         }
         for i in 0..<4 {
-            let l=m.effective(i), v=l.voice, src=m.effective(v.source)
-            let row=y+30+Double(i)*h, mid=row+h/2
-            rows[i]=CGRect(x:x,y:row,width:r.width,height:h)
+            let l=m.effective(i),v=l.voice,src=m.effective(v.source)
+            let row=CGRect(x:r.minX,y:content.minY+Double(i)*content.height/4,width:r.width,height:content.height/4).aligned
+            let mid=row.midY
+            rows[i]=row
             let chosen=i==selected
-            if chosen {
-                box(CGRect(x:x-8,y:row+1,width:r.width+16,height:h-2),wash,5)
-                box(CGRect(x:x-8,y:row+6,width:3,height:h-12),accent,1)
-            }
-            let mute=CGRect(x:x+2,y:mid-11,width:22,height:22)
+            if chosen {box(row.insetBy(dx:-7,dy:1),wash,6)}
+            let mute=CGRect(x:r.minX,y:mid-12,width:24,height:24)
             target(mute,.mute(i))
             let solo=m.solo==i
-            outline(mute,solo ? accent:v.muted ? black:hover == .mute(i) ? grid:white,solo ? accent:v.muted ? black:grid,4)
-            label(solo ? "S":"M",mute.midX,mid,11,solo || v.muted ? white:muted,true,0.5)
-            target(CGRect(x:x+25,y:row,width:65,height:h),.select(i))
-            label(clipped(m.name(i),width:l.patch.pinned ? 49:57,size:13),x+31,mid,12,chosen || hover == .select(i) ? accent:black,true)
-            if l.patch.pinned { dot(CGPoint(x:x+84,y:mid),2.4,accent) }
+            let fill=solo ? accent:v.muted ? black:isOver(.mute(i)) ? face:white
+            outline(mute,fill,solo ? accent:v.muted ? black:edge,5)
+            label(solo ? "S":"M",mute.midX,mid,11,solo || v.muted ? white:secondary,true,0.5,true)
+            let nameRect=CGRect(x:mute.maxX+3,y:row.minY,width:gridX-mute.maxX-5,height:row.height)
+            target(nameRect,.select(i))
+            let nameWidth=nameRect.width-(l.patch.pinned ? 16:8)
+            let size=compact ? 12.0:13.0
+            let name=clipped(m.name(i),width:nameWidth,size:size,strong:true)
+            label(name,nameRect.minX+5,mid,size,chosen || isOver(.select(i)) ? accent:black,true)
+            if l.patch.pinned {dot(CGPoint(x:gridX-8,y:mid),2,accent)}
             let step=l.index(pos,origin)
             for j in 0..<16 {
                 let n=page*16+j
-                let rect=CGRect(x:a+Double(j)*dx+Double(j/4)*gap,y:row,width:dx,height:h)
-                let ch=min(47,h-9)
-                let cell=CGRect(x:rect.minX+1.5,y:mid-ch/2,width:dx-3,height:ch)
+                let rect=stepColumn(j,row)
+                let ch=min(74,row.height-10)
+                let cell=rect.height(ch).insetBy(dx:cellGap*0.5,dy:0).aligned
                 let action=Action.step(i,n)
                 target(rect,action)
-                let filled=hover==action
+                let filled=isOver(action)
                 if n>=l.length {
-                    box(CGRect(x:rect.midX-3,y:mid,width:6,height:1.5),filled ? accent:grid)
-                    if filled { box(CGRect(x:rect.midX-0.75,y:mid-3,width:1.5,height:6),accent) }
+                    box(CGRect(x:rect.midX-3,y:mid-0.5,width:6,height:1),filled ? accent:edge)
+                    if filled {box(CGRect(x:rect.midX-0.5,y:mid-3,width:1,height:6),accent)}
                     continue
                 }
                 let on=l.has(n)
@@ -124,37 +167,44 @@ extension Surface {
                 let skip=v.rule==2 && match && on
                 let answer=v.rule==1 && match && !on
                 let quiet=v.muted || (m.solo != nil && !solo)
-                let color=quiet ? grid:chosen ? accent:black
-                let fill:NSColor=chosen ? white:n%4==0 ? NSColor(0xdfe0d9):NSColor(0xe9eae5)
-                box(cell,filled ? NSColor(0xc7d1f2):fill,3)
+                let color=quiet ? NSColor(0xbabdb8):chosen ? accent:black
+                let empty=chosen ? white:n%4==0 ? NSColor(0xdfe1dc):NSColor(0xe9eae6)
+                box(cell,filled ? NSColor(0xd3defa):empty,3)
                 if on {
                     let c=l.cells[n]
-                    let height=c.velocity == 0 ? cell.height:max(4,cell.height*min(1,c.velocity/1.2))
-                    let width=(cell.width-Double(c.rolls-1))/Double(c.rolls)
+                    // Keep a fixed reading line for the pitch. The part above
+                    // the label displays the dynamic range, even at low levels.
+                    let band=c.note != nil && c.rolls==1 ? 14.0:0
+                    let height=c.velocity == 0 ? cell.height:max(4,snap(band+(cell.height-band)*min(1,c.velocity/1.2)))
+                    let key=CGRect(x:cell.minX,y:cell.maxY-height,width:cell.width,height:height)
                     for index in 0..<c.rolls {
-                        let px=cell.minX+Double(index)*(width+1)
-                        box(CGRect(x:px,y:cell.maxY-height,width:width,height:height),skip ? grid:filled ? color.alpha(0.65):color,min(3,width/3))
+                        let stroke=key.column(index,of:c.rolls,gap:1)
+                        box(stroke,skip ? grid:filled ? color.alpha(0.73):color,min(3,stroke.width/3))
                     }
                     if skip || (v.rule==3 && match) {
                         box(CGRect(x:cell.minX+3,y:mid-1,width:cell.width-6,height:2),skip ? black:hot)
-                    } else if let degree=c.note, height>=13, (cell.width>=23 || l.patch.kit != nil) && c.rolls==1 {
+                    } else if let degree=c.note,c.rolls==1 {
                         let title=l.patch.kit != nil ? noteKeys[degree%8]:m.noteName(degree,l,i)
-                        label(clipped(title,width:cell.width-2,size:10),cell.midX,cell.maxY-height/2,10,quiet ? muted:white,true,0.5,true)
-                        if c.stack != nil && cell.width>=15 {
-                            box(CGRect(x:cell.minX+4,y:cell.maxY-4,width:cell.width-8,height:1.5),white.alpha(0.65))
+                        let font=cell.width<24 ? 9.5:10.5
+                        let baseline=cell.maxY-min(11,cell.height*0.32)
+                        if measure(title,font,true,true)<cell.width-1 {
+                            label(title,cell.midX,baseline,font,quiet ? black:white,true,0.5,true)
+                        }
+                        if c.stack != nil {
+                            box(CGRect(x:cell.minX+4,y:cell.maxY-3,width:cell.width-8,height:1.25),white.alpha(0.75),0.5)
                         }
                     }
                     if c.chance<1 || c.condition != 0 {
                         dot(CGPoint(x:cell.maxX-3,y:cell.maxY-3),2,hot)
                     }
                 }
-                if answer { dot(CGPoint(x:cell.midX,y:mid),min(4,dx*0.18),accent) }
+                if answer {dot(CGPoint(x:cell.midX,y:mid),min(4,stepWidth*0.18),accent)}
                 if m.playing && step==n {
-                    box(CGRect(x:cell.minX,y:cell.maxY+1,width:cell.width,height:2.5),hot,1)
+                    box(CGRect(x:cell.minX+2,y:cell.maxY+1,width:cell.width-4,height:2),hot,1)
                 }
             }
             for (n,value) in [l.length,l.count,l.shift].enumerated() {
-                number(CGRect(x:ctrlX+Double(n)*51,y:mid-13,width:44,height:26),.number(i,n),value)
+                number(control(n,mid),.number(i,n),value)
             }
         }
     }

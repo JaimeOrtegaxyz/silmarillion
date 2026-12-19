@@ -93,13 +93,13 @@ func preview() throws {
     surface.choose(.source,0)
     precondition(!surface.isLinked(2,1))
     var feedback=Feedback()
-    feedback.reduced=false
-    feedback.sweep(1,0.3,1)
-    feedback.sweep(1,0.75,1.05)
-    precondition(feedback.wake.contains { $0>0 })
+    feedback.reduced=false;feedback.until=1.25
+    precondition(feedback.isMoving(1.1))
+    precondition(surface.faderValue(33,in:CGRect(x:30,y:0,width:100,height:28))==0)
+    precondition(surface.faderValue(127,in:CGRect(x:30,y:0,width:100,height:28))==1)
     feedback.reduced=true
-    precondition(!feedback.advance(1.1,.step(0,3)))
-    print("Row routing, disconnection, undo and slider feedback passed.")
+    precondition(!feedback.isMoving(1.1))
+    print("Row routing, disconnection, undo and fader endpoints passed.")
     checkCommands(surface)
     try interactionCheck(surface) { name in try draw(1180,724,name) }
     surface.resetInput()

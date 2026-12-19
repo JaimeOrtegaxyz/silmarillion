@@ -70,27 +70,34 @@ extension Surface {
         let d=l.design,link=l.route
         let gap=r.width<725 ? 14.0:22.0
         let w=(r.width-3*gap)/4
-        let step=min(46,(r.height-27)/5)
-        let h=min(28,step-4)
+        let step=(r.height-26)/5
+        let h=Layout.field
         let top=r.minY+25
         func cell(_ col:Int,_ row:Int)->CGRect {
-            CGRect(x:r.minX+Double(col)*(w+gap),y:top+(Double(row)+0.5)*step-h*0.5,width:w,height:h)
+            CGRect(x:r.minX+Double(col)*(w+gap),y:top+(Double(row)+0.5)*step-h*0.5,width:w,height:h).aligned
         }
         func dial(_ col:Int,_ row:Int,_ dial:Dial,_ disabled:Bool=false) {
             let rect=cell(col,row)
             let action=Action.design(dial.rawValue)
             let value=dial.position(l)
-            let active = !disabled && (hover==action || pressed?.action==action)
-            if !disabled { target(rect,action) }
-            let ink=disabled ? muted.alpha(0.68):active ? accent:black
-            label(dial.name(l),rect.minX,rect.minY+7,12,ink)
-            label(dial.text(l),rect.maxX,rect.minY+7,11,disabled ? muted.alpha(0.65):active ? accent:muted,false,1,true)
-            let zone=CGRect(x:rect.minX+2,y:rect.maxY-5,width:rect.width-4,height:3)
-            box(zone,grid,1.5)
-            box(CGRect(x:zone.minX,y:zone.minY,width:zone.width*value,height:3),ink,1.5)
-            let pos=zone.minX+zone.width*value
-            let height=active && !feel.reduced ? 12.0:9.0
-            box(CGRect(x:pos-2,y:zone.midY-height/2,width:4,height:height),ink,2)
+            let active = !disabled && (isOver(action) || engaged(action))
+            let ink=disabled ? muted.alpha(0.72):active ? accent:secondary
+            let name=dial.name(l),reading=dial.text(l)
+            let rail:CGRect
+            if step<36 {
+                let leftWidth=col==1 ? max(42,ceil(measure(l.instrument(selected).textureName,12))+7):col==0 ? 55.0:col==3 ? 50.0:41.0
+                let rightWidth=col==2 || col==0 ? 46.0:29.0
+                rail=CGRect(x:rect.minX+leftWidth,y:rect.minY,width:rect.width-leftWidth-rightWidth,height:rect.height)
+                label(name,rect.minX,rect.midY,12,ink)
+                label(reading,rect.maxX,rect.midY,11,active ? accent:ink,false,1,true)
+            } else {
+                let top=rect.midY-8
+                rail=CGRect(x:rect.minX,y:top+4,width:rect.width,height:23)
+                label(name,rect.minX,top,13,ink)
+                label(reading,rect.maxX,top,12,active ? accent:ink,false,1,true)
+            }
+            if !disabled {target(rail.height(min(28,step-2)),action)}
+            fader(rail,value,action,disabled:disabled)
         }
         for (j,title) in ["Play","Source","Grains","Routing"].enumerated() {
             let x=cell(j,0).minX
@@ -118,30 +125,30 @@ extension Surface {
         button(cell(3,4),.storeSound,"Save sound…")
     }
     private func kitEditor(_ r:CGRect,_ kit:Kit) {
-        let gap=9.0
-        let w=(r.width-gap*3)/4,h=min(94,(r.height-64)/2)
+        let gap=layoutMetrics.compact ? 8.0:12.0
+        let w=(r.width-gap*3)/4,h=(r.height-56-gap)/2
         for i in 0..<8 {
             let x=r.minX+Double(i%4)*(gap+w),y=r.minY+7+Double(i/4)*(h+gap)
-            let cell=CGRect(x:x,y:y,width:w,height:h)
+            let cell=CGRect(x:x,y:y,width:w,height:h).aligned
             let listen=Action.playSlot(i), pick=Action.slot(i)
             let down=held.contains(noteKeys[i].lowercased()) || pressed?.action==listen
             let lit=Int(synthLastDegree(m.sound.core,Int32(selected)))%8==i && now-last[selected]<0.15
             let pickSlot=kitSlot==i
             outline(cell,pickSlot || hover==listen ? wash:white,down || pickSlot ? accent:lit ? hot:grid,6)
             target(cell,listen)
-            let key=CGRect(x:x+10,y:y+11,width:21,height:20)
+            let key=CGRect(x:x+10,y:cell.midY-21,width:22,height:20).aligned
             box(key,lit ? hot:down || pickSlot ? accent:face,4)
             label(noteKeys[i],key.midX,key.midY,12,lit || down || pickSlot ? white:black,true,0.5,true)
             label(clipped(kit.slots[i].name,width:w-76,size:14),x+39,key.midY,13,down ? accent:black,true)
             let trim=kit[i]
             let level=trim.level==0 ? "Muted":trim.level != 100 ? "   "+String(trim.level)+"%":""
-            label(trim.level==0 ? level:kit.slots[i].model.name+level,x+11,cell.maxY-14,12,muted)
-            let change=CGRect(x:cell.maxX-33,y:y+4,width:29,height:h-8)
+            label(trim.level==0 ? level:kit.slots[i].model.name+level,x+39,cell.midY+11,12,muted)
+            let change=CGRect(x:cell.maxX-34,y:cell.midY-15,width:28,height:30)
             target(change,pick)
             if hover==pick {box(change,wash,4)}
             chevron(change.midX,change.midY,hover==pick ? accent:muted)
         }
-        let y=r.minY+2*h+gap+32
+        let y=r.maxY-17
         let mix=kit[kitSlot]
         let inset=min(128,max(82,r.width-539))
         label(clipped(noteKeys[kitSlot]+"   "+kit.slots[kitSlot].name,width:inset-12,size:14),r.minX,y,13,accent,true)
@@ -149,13 +156,13 @@ extension Surface {
         for (j,title) in ["Level","Tune","Pan"].enumerated() {
             let x=r.minX+inset+Double(j)*spacing
             label(title,x,y,12,black)
-            number(CGRect(x:x+36,y:y-13,width:55,height:26),.kitTrim(j),[mix.level,mix.tune,mix.pan][j])
+            number(CGRect(x:x+36,y:y-14,width:55,height:28),.kitTrim(j),[mix.level,mix.tune,mix.pan][j])
         }
-        button(CGRect(x:r.minX+inset+spacing*3,y:y-13,width:65,height:26),.kitReset,"Reset")
-        button(CGRect(x:r.maxX-106,y:y-13,width:106,height:26),.storeSound,"Save kit…")
+        button(CGRect(x:r.minX+inset+spacing*3,y:y-14,width:65,height:28),.kitReset,"Reset")
+        button(CGRect(x:r.maxX-106,y:y-14,width:106,height:28),.storeSound,"Save kit…")
     }
     func editDesign(_ t:Target,_ p:CGPoint,_ id:Int) {
-        let x=max(0,min(1,(p.x-t.rect.minX-2)/(t.rect.width-4)))
+        let x=faderValue(p.x,in:t.rect)
         m.edit(selected) { Dial.allCases[id].set(x,on:&$0) }
         feel.until=now+0.15
     }

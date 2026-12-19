@@ -22,7 +22,7 @@ extension Surface {
             recovery.update(m,time:t)
         }
         if takePlayer?.isPlaying==false { takePlayer=nil;needsDisplay=true }
-        let moving=feel.advance(t,hover)
+        let moving=feel.isMoving(t)
         if !help && (t<scopeUntil || moving || takePlayer != nil) { needsDisplay=true }
     }
     func trackingMode(_ on: Bool) {
@@ -52,7 +52,7 @@ extension Surface {
         if browser != nil { closeBrowser(false) }
         trackingMode(false)
         m.releaseAll()
-        mouseKey=nil;hotCell=nil
+        mouseKey=nil;hotCell=nil;fineStart=nil
         held.removeAll()
         pressed = nil
         needsDisplay = true
@@ -162,7 +162,6 @@ extension Surface {
         feel.pointer = p
         if picker != nil {moveInMenu(p);return}
         let a = find(p)?.action
-        if case .slider = a { needsDisplay = true }
         if case .pad = a { needsDisplay = true }
         if case .pitch = a { needsDisplay = true }
         if case .motionPoint = a { needsDisplay=true }
@@ -174,7 +173,7 @@ extension Surface {
         let p=convert(e.locationInWindow,from:nil)
         if menuDown(p,option:e.modifierFlags.contains(.option)) {return}
         guard let t=find(p) else { return }
-        feel.pointer=p; downPoint=p; moved=false;pressed=t
+        feel.pointer=p; downPoint=p; moved=false;pressed=t;fineStart=nil
         paintLane = -1
         hotCell=nil;lastPitch=nil;lastFraction=nil
         menuAll=e.modifierFlags.contains(.option)
@@ -199,7 +198,8 @@ extension Surface {
         case .delay:initial=m.lanes[selected].voice.delay
         case .pad(let i):
             select(i)
-            m.start("mouse",i,unit((p.x-t.rect.minX)/t.rect.width),unit((t.rect.maxY-p.y)/t.rect.height),now)
+            let strip=playSpan(i,t.rect)
+            m.start("mouse",i,unit((p.x-strip.minX)/strip.width),unit((t.rect.maxY-p.y)/t.rect.height),now)
         case .note(let i):mouseKey=i;keyboard(true,i)
         case .select(let i),.padSelect(let i):select(i)
         case .mute(let i):
@@ -220,7 +220,8 @@ extension Surface {
                 if painted && !m.playing { m.audition(i,n) }
             }
         case .clear:rowAction(4)
-        case .slider:drag(t,p)
+        case .slider(let i):
+            if option {fineStart=sliderValue(i)} else {drag(t,p)}
         case .tab(let next):changeEditor(next)
         case .page(let n):setPage(n)
         case .follow:follow.toggle()
@@ -238,7 +239,8 @@ extension Surface {
         case .curve(let i):motionAxis=Motion.allCases[i]
         case .motionPoint:erasing=option || e.clickCount>1;curveDrag(p)
         case .resetCurve:m.edit(selected){$0.removeCurve(motionAxis)}
-        case .design(let id):editDesign(t,p,id)
+        case .design(let id):
+            if option {fineStart=Dial.allCases[id].position(m.lanes[selected])} else {editDesign(t,p,id)}
         case .slot(let i):kitSlot=i;openBrowser(selected,slot:i)
         case .playSlot(let i):kitSlot=i;hearSound(slot:i)
         case .kitReset:m.edit(selected) { $0.patch.kit?[kitSlot]=KitTrim() }
@@ -321,11 +323,10 @@ extension Surface {
         }
     }
     func drag(_ t:Target,_ p:CGPoint) {
-        let x=unit((p.x-t.rect.minX)/t.rect.width)
         let y=unit((t.rect.maxY-p.y)/t.rect.height)
         switch t.action {
         case .slider(let i):
-            feel.sweep(i,x,now)
+            let x=faderValue(p.x,in:t.rect)
             switch i {
             case 0:m.edit(selected) { $0.tone=x }
             case 1:m.edit(selected) { $0.voice.tail=x }
@@ -333,7 +334,7 @@ extension Surface {
             case 3:m.scatter=x;m.tempo()
             case 4:m.room=x;m.mix()
             case 5:m.volume=x;m.mix()
-            case 6:m.edit(selected) { $0.patch.pan=abs(x-0.5)<0.025 ? 0:x*2-1 }
+            case 6:m.edit(selected) { $0.patch.pan=fineStart==nil && abs(x-0.5)<0.025 ? 0:x*2-1 }
             case 7:m.edit(selected) { $0.patch.colour=x }
             case 8:m.groove.swing=x;m.syncGroove()
             case 9:m.groove.quantize=x
@@ -345,7 +346,8 @@ extension Surface {
         case .select:
             if hypot(p.x-downPoint.x,p.y-downPoint.y)>4 { moved=true }
         case .pad(let i):
-            m.move("mouse",x,y,absolute:unit((Double(i)+(p.x-t.rect.minX)/t.rect.width)/4))
+            let strip=playSpan(i,t.rect)
+            m.move("mouse",unit((p.x-strip.minX)/strip.width),y,absolute:unit((Double(i)+(p.x-t.rect.minX)/t.rect.width)/4))
         case .trim(let i,let right):
             let area=padFrames[i].insetBy(dx:12,dy:0)
             let value=unit((p.x-area.minX)/area.width)
@@ -400,6 +402,7 @@ extension Surface {
     }
     override func mouseUp(with e:NSEvent) {
         let point=convert(e.locationInWindow,from:nil)
+        fineStart=nil
         if picker != nil {menuUp(point);return}
         if let source=routing { finishRoute(from:source,at:point) }
         if pressed?.action == .takeAudio || pressed?.action == .takeMIDI {

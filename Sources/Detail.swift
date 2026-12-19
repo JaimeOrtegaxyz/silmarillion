@@ -196,11 +196,11 @@ extension Surface {
 
     func arrangement(_ r:CGRect) {
         let x=r.minX,w=r.width
-        let y=r.minY+13
+        let y=r.minY+18
         let barWidth=(w-96)/16
         label("Order",x,y,13,black,true)
         for j in 0..<16 {
-            let rect=CGRect(x:x+64+barWidth*Double(j),y:y-9,width:barWidth-4,height:29)
+            let rect=CGRect(x:x+64+barWidth*Double(j),y:y-14,width:barWidth-4,height:28).aligned
             let occupied=j<m.groove.order.count
             let active=m.chain && m.formIndex==j
             if occupied || j==m.groove.order.count { target(rect,.order(j)) }
@@ -210,11 +210,11 @@ extension Surface {
                 label(sections[n],rect.midX,rect.midY,13,active ? white:black,true,0.5)
             } else if j==m.groove.order.count { label("+",rect.midX,rect.midY,16,muted,false,0.5) }
         }
-        button(CGRect(x:r.maxX-28,y:y-9,width:28,height:29),.shorten,"−")
-        let rowH=min(45,(r.height-42)/4)
+        button(CGRect(x:r.maxX-28,y:y-14,width:28,height:28),.shorten,"−")
+        let rowH=(r.height-42)/4
         for n in 0..<4 {
             let mid=r.minY+42+rowH*(Double(n)+0.5)
-            let bh=min(rowH-4,28)
+            let bh=Layout.field
             button(CGRect(x:x,y:mid-bh/2,width:40,height:bh),.section(n),sections[n],m.section==n)
             // Four tiny rhythm rows show which sections differ before launch.
             let tw=(w-447)/64

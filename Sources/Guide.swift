@@ -64,11 +64,12 @@ extension Surface {
         case .export:return "Render a mix, stems, MIDI and a portable sketch. Use Catch for live playing."
         case .slices:return "Chop replaces the row with 16 timed slices. Faster playback raises the pitch."
         case .trim:return "Drag the blue handles to trim the sound without changing the audio file."
+        case .design:return "Drag to adjust. Hold Option while dragging for finer changes."
         case .slider(let i):
             if i==9 { return "Snap at 100 writes taps on the swung grid. Lower it to keep your timing." }
             if i==10 || i==11 { return "Echo is a dotted eighth. Return controls how long it repeats." }
             if i==3 { return "Vary the hits and recycle collisions. Pin a row to keep its written rhythm." }
-            return "Drag to adjust. ⌘Z undoes the entire movement."
+            return "Option-drag for finer changes. ⌘Z undoes the entire movement."
         case .follow:return "Follow the active page during playback. [ and ] choose a fixed page."
         case .phrases:return "Listen to a new pattern on this sound. Y opens Phrases, Esc returns to your original."
         case .rowMenu:return "Copy, double, reverse or clear the selected row."
