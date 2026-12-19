@@ -2,11 +2,20 @@
 
 A four-pad instrument for writing electronic music on a Mac trackpad. A pad can be a whole drum kit, a sliding bass, a chord that takes several bars to open, or a way of playing fragments of another pad. Each one has its own pattern. Everything runs locally. The only audio Silmarillion records is its own output.
 
-[Watch Jetty take shape from a blank sketch](Examples/Soundcheck.mp4) · [Open the final sketch](Examples/Jetty.json) · [Watch the sampling workflow](Examples/Walkthrough.mp4)
+## Build and open
+
+Silmarillion requires macOS 14 or later and Xcode Command Line Tools. Run these commands from the project directory.
+
+```sh
+./build.sh
+open build/Silmarillion.app
+```
+
+The app bundles its sound bank and both example sketches. You can also [render the demos locally](#render-the-demos).
 
 ## Start playing
 
-1. Open `build/Silmarillion.app` and press **Space**. Select **Inlet** in the top menu if a previous session opened. The Q pad plays an entire kit. Press **A S D F G H J K** to hear its eight sounds.
+1. Press **Space** to play **Inlet**. If a previous session opened, choose **Inlet** from the top menu first. Leave **Chain** on to hear all four sections. The Q pad plays an entire kit. Press **A S D F G H J K** to hear its eight sounds.
 2. Click the small **W** keycap, then **Y**. Try a different bass phrase with the arrow keys. Move **Density** and **Variation**. **O** switches between the new idea and the original. Press **Return** to keep it or **Esc** to go back.
 3. Select **R** and press **I**. Try **Fields → Vespers**. Keep the notes and change the voice on just one section or across the entire piece.
 4. Stop with **Space**. Press **U** and **T**. The full trackpad now plays R. Hold a finger down, move up to change the sound and slide sideways to choose another pitch. Lift to let the sound decay. **Esc** gives the pointer back. **U** restores the four zones.
@@ -18,15 +27,15 @@ A four-pad instrument for writing electronic music on a Mac trackpad. A pad can 
 
 These are original pieces made with the built-in sounds. Select a name in the top menu to play the editable version. Turn off **Chain** to stay on one section.
 
-| Listen | What to try |
+| Built-in piece | What to try |
 | --- | --- |
-| [Inlet](Examples/Inlet.m4a) · 127 bpm | Select Q and open **Design**. Change just the snare on S, tune it against the bass and try a different kit on the same break. |
-| [Blue hour](Examples/Blue%20hour.m4a) · 82 bpm | No beat. Watch the long overlapping notes in W. Draw a slow rise through the rests in **Motion**. |
-| [Afterimage](Examples/Afterimage.m4a) · 111 bpm | A falling melody persists as the rhythm changes. Compare A and D, then try a different set of chords on E. |
-| [Balance](Examples/Balance.m4a) · 104 bpm | W and E are bouncing objects. Change Elasticity. R follows the level of W, so even one throw can move the whole space. |
-| [Teeth](Examples/Teeth.m4a) · 164 bpm | Two kits, a bent bass and reversed fragments. Solo R with **X** and experiment with Routing in **Design**. |
+| **Inlet** · 127 bpm | Select Q and open **Design**. Change just the snare on S, tune it against the bass and try a different kit on the same break. |
+| **Blue hour** · 82 bpm | No beat. Watch the long overlapping notes in W. Draw a slow rise through the rests in **Motion**. |
+| **Afterimage** · 111 bpm | A falling melody persists as the rhythm changes. Compare A and D, then try a different set of chords on E. |
+| **Balance** · 104 bpm | W and E are bouncing objects. Change Elasticity. R follows the level of W, so even one throw can move the whole space. |
+| **Teeth** · 164 bpm | Two kits, a bent bass and reversed fragments. Solo R with **X** and experiment with Routing in **Design**. |
 
-**Jetty** is the two-bar result of the 38-second walkthrough. It has one written section. The video also contains the intermediate sounds and live changes. **Copper** is a [sample-based example](Examples/Copper.m4a) with a break captured here at 148 bpm, sliced and replayed at 132 bpm. The older studies are still in the sketch menu.
+Two more sketches are available in the same menu. [Jetty](Examples/Jetty.json) is the two-bar pattern built in the 38-second walkthrough. [Copper](Examples/Copper.json) contains a break captured at 148 bpm, sliced and replayed at 132 bpm.
 
 ## Sound and phrase libraries
 
@@ -102,30 +111,39 @@ Drag on a take to select bars. Option-drag to trim freely. Double-click to reset
 - `Notes.mid` contains the performed triggers and chord tones with their actual timing. Percussion uses General MIDI drum notes on channel 10. Held notes use performed gate times. One-shot lengths approximate the envelopes.
 - `Sketch.json` is an editable source copy. Use Catch for live gestures, soloing and keyboard performances.
 
-## Build and verify
+## Verify the build
 
-macOS 14 or later with Xcode Command Line Tools. The app includes the six original grain sources in `Materials/Reels.pcm`. The optional `Materials/make.py` recreates them mathematically with NumPy and SciPy. Building and running Silmarillion needs neither package.
+The six original grain sources are in `Materials/Reels.pcm`. Only the optional generator `Materials/make.py` needs NumPy and SciPy to recreate them.
 
 ```sh
-./build.sh
-open build/Silmarillion.app
 app=build/Silmarillion.app/Contents/MacOS/Silmarillion
 "$app" --test
 "$app" --preview
+"$app" --layout-test
 "$app" --live-test
 ./Tests/stress.sh
 ```
 
-The preview checks AppKit layouts and local input handlers in a graphical login. The live test runs the real output device with just this app’s mixer muted. The C stress suite uses address and undefined-behaviour sanitizers.
+Run the preview and layout checks from a graphical Mac login. They exercise AppKit controls and input handlers at 15 window sizes. The live test runs the real output device with just this app’s mixer muted. The C stress suite uses address and undefined-behaviour sanitizers.
 
 ```sh
 ./Tests/bank.sh
 ./Tests/render.sh
 python3 Tests/check_exports.py
-./Tests/walkthrough.sh --sounds
-./Tests/walkthrough.sh
 ```
 
-The bank script renders each sound into `build/Sounds`. The render script creates example exports under `build/Studies`. The independent Python reader checks the WAVs, stem sum, MIDI note pairing and lengths. Only the optional walkthrough script needs FFmpeg. It reproduces a scripted performance through the native renderer and audio engine.
+The bank script renders each sound into `build/Sounds`. The render script creates example exports under `build/Studies`. The independent Python reader checks the WAVs, stem sum, MIDI note pairing and lengths.
+
+## Render the demos
+
+The walkthroughs render the instrument’s interface and audio offscreen in a graphical Mac login. They never capture your desktop. Video rendering requires FFmpeg with libx264.
+
+| Command | Output | Performance |
+| --- | --- | --- |
+| `./Tests/walkthrough.sh --inlet` | `build/Inlet.mp4` | Warm up on Blue hour, then play Inlet with Chain, Blend and Link. |
+| `./Tests/walkthrough.sh --sounds` | `build/Soundcheck.mp4` | Build Jetty from a blank sketch. |
+| `./Tests/walkthrough.sh` | `build/Walkthrough.mp4` | Capture a break, slice it and play it back. |
+
+For just the stereo performance, run `./Tests/walkthrough.sh --inlet --audio-only`. It writes `build/Inlet/Performance.wav` without FFmpeg. Generated files stay under `build/` and are ignored by Git.
 
 Inspired by the physical interaction in [@measure_plan’s MacBook clip](https://x.com/measure_plan/status/2134019220333535588).
