@@ -1,8 +1,6 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-    <img src="docs/logo.svg" alt="Silmarillion" width="460">
-  </picture>
+  <img src="docs/logo.svg#gh-light-mode-only" alt="Silmarillion" width="460">
+  <img src="docs/logo-dark.svg#gh-dark-mode-only" alt="Silmarillion" width="460">
 </h1>
 
 A four-pad instrument for writing electronic music on a Mac trackpad. A pad can be a whole drum kit, a sliding bass, a chord that takes several bars to open, or a way of playing fragments of another pad. Each one has its own pattern. Everything runs locally. The only audio Silmarillion records is its own output.
