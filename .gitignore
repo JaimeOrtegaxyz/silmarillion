@@ -1,0 +1,7 @@
+build/
+.DS_Store
+
+# Local inspiration material and exported previews
+/reference/
+/Examples/*.m4a
+/Examples/*.mp4
