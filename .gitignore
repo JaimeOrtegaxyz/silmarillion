@@ -1,7 +1,64 @@
+# Compiler output and local app packages
 build/
-.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+dist/
+*.app/
+*.dSYM/
+*.xcarchive/
+*.o
+*.dmg
+*.pkg
+/*.zip
 
-# Local inspiration material and exported previews
+# Reference footage, desktop captures and performance renders
 /reference/
-/Examples/*.m4a
-/Examples/*.mp4
+/DemoReference/
+/Screenshots/
+/[Ss]creenshot *.png
+/[Rr]enders/
+/[Ee]xports/
+/[Tt]akes/
+/[Cc]lips/
+/[Oo]utput/
+/[Mm]ovies/
+/[Vv]ideos/
+
+# Keep media exports separate from editable sketches and source materials.
+/*.mp4
+/*.mov
+/*.m4v
+/*.webm
+/*.m4a
+/*.mp3
+/*.wav
+/*.mid
+/Examples/**/*.mp4
+/Examples/**/*.mov
+/Examples/**/*.m4v
+/Examples/**/*.webm
+/Examples/**/*.m4a
+/Examples/**/*.mp3
+/Examples/**/*.wav
+/Examples/**/*.aif
+/Examples/**/*.aiff
+/Examples/**/*.flac
+/Examples/**/*.mid
+
+# Local state and signing credentials
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.pem
+*.mobileprovision
