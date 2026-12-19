@@ -4,11 +4,6 @@ import AppKit
 /// These events are local inputs to handlers, never sent to the OS.
 func interactionCheck(_ view:Surface,draw:(_ name:String)throws->Void) throws {
     let m=view.m
-    func menu(_ a:Action,_ tag:Int) {
-        let item=NSMenuItem()
-        item.representedObject=a;item.tag=tag
-        view.choose(item)
-    }
     func location(_ a:Action,_ value:Double=0.5)->CGPoint {
         let rect=view.targets.first { $0.action==a }!.rect
         return CGPoint(x:rect.midX,y:rect.maxY-value*rect.height)
@@ -63,7 +58,7 @@ func interactionCheck(_ view:Surface,draw:(_ name:String)throws->Void) throws {
     precondition(m.lanes[1].cells[5].tone!<m.lanes[1].cells[8].tone!)
     view.revertEdit()
     precondition(m.lanes[1]==row)
-    menu(.axis(0),Axis.pan.rawValue)
+    view.choose(.axis(0),Axis.pan.rawValue)
     precondition(m.mapping(1)==[.pan,.density] && m.mapping(2)==[.tone,.density])
     try draw("custom-pad")
     click(.tab(.form));try draw("order")
@@ -75,10 +70,10 @@ func interactionCheck(_ view:Surface,draw:(_ name:String)throws->Void) throws {
     precondition(m.name=="Copper" && m.clips[1] != nil && m.totalBars==12)
     view.select(1);view.inspectorTab=0
     try draw("copper")
-    menu(.slices,7)
+    view.choose(.slices,7)
     precondition(m.lanes[1].length==64 && m.lanes[1].patch.fitBars==4)
     for i in 0..<16 { precondition(m.lanes[1].cells[i*4].note==i) }
-    menu(.slices,8)
+    view.choose(.slices,8)
     precondition(Set(m.lanes[1].cells.compactMap(\.note)).count==16)
     tick()
     view.editor = .takes
@@ -86,7 +81,7 @@ func interactionCheck(_ view:Surface,draw:(_ name:String)throws->Void) throws {
     let wave=view.targets.first { $0.action == .trimTake }!.rect
     drag(CGPoint(x:wave.maxX,y:wave.midY),CGPoint(x:wave.midX,y:wave.midY))
     precondition(view.cut != nil && view.cut!.count<view.selectedTake!.frames)
-    menu(.printTake,3)
+    view.choose(.printTake,3)
     precondition(m.bank[3].contains(where: { $0.count>0 }) && m.section==3)
     tick()
     try pattern.restore(m)

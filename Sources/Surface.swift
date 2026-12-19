@@ -23,7 +23,7 @@ enum Action: Hashable {
     case kitTrim(Int), kitReset, style, interval, engine, material, routeInput, routeMode, design(Int), slot(Int), playSlot(Int)
     case curve(Int), motionPoint(Int), resetCurve, sustain(Int), phrases, savePhrase, phraseDial(Int)
 }
-struct Target {
+struct Target:Equatable {
     let rect: CGRect
     let action: Action
 }
@@ -46,6 +46,7 @@ class Surface: NSView {
     var stillTime: Double?
     var scopeUntil: Double = 0
     var menuSection = 0, menuAll = false
+    var picker:ChoiceMenu?
     var history = [Checkpoint](), future = [Checkpoint]()
     var fileURL:URL?
     let recovery = Recovery()
@@ -166,6 +167,10 @@ class Surface: NSView {
         label(readout,x+w,y,12,ink,false,1,true)
     }
 
+    override func setFrameSize(_ size:NSSize) {
+        if size != frame.size { dismissMenu() }
+        super.setFrameSize(size)
+    }
     override func draw(_ dirtyRect: NSRect) {
         let w=bounds.width, h=bounds.height
         let compact=w<1040, inset=compact ? 15.0:22.0
@@ -176,6 +181,7 @@ class Surface: NSView {
         let middle=top+floor((lower-top)*0.405)
         let time=stillTime ?? now
         targets.removeAll(keepingCapacity:true)
+        defer {picker?.draw()}
         box(bounds,paper)
         if onStage {
             toolbar(inset,w,split)

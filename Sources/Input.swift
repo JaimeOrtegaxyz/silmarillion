@@ -48,6 +48,7 @@ extension Surface {
         needsDisplay = true
     }
     func resetInput() {
+        dismissMenu()
         if browser != nil { closeBrowser(false) }
         trackingMode(false)
         m.releaseAll()
@@ -92,7 +93,7 @@ extension Surface {
     }
     override func keyDown(with e: NSEvent) {
         guard !e.modifierFlags.contains(.command) else {return}
-        if browserKey(e) { return }
+        if menuKey(e) || browserKey(e) { return }
         guard !e.isARepeat else {return}
         let key = e.charactersIgnoringModifiers?.lowercased() ?? ""
         if e.keyCode == 53 {
@@ -139,7 +140,10 @@ extension Surface {
         needsDisplay=true
     }
     override func flagsChanged(with e: NSEvent) {
-        if !help && browser==nil { m.freeze(e.modifierFlags.contains(.shift) && !e.modifierFlags.contains(.command)); needsDisplay = true }
+        let held=e.modifierFlags.contains(.shift) && !e.modifierFlags.contains(.command)
+        if (!help && browser==nil && picker==nil) || (!held && m.repeating) {
+            m.freeze(held);needsDisplay=true
+        }
     }
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
@@ -156,6 +160,7 @@ extension Surface {
         if track { return }
         let p = convert(event.locationInWindow,from:nil)
         feel.pointer = p
+        if picker != nil {moveInMenu(p);return}
         let a = find(p)?.action
         if case .slider = a { needsDisplay = true }
         if case .pad = a { needsDisplay = true }
@@ -163,10 +168,11 @@ extension Surface {
         if case .motionPoint = a { needsDisplay=true }
         if hover != a { hover = a; needsDisplay = true }
     }
-    override func mouseExited(with event: NSEvent) { hover = nil; needsDisplay = true }
+    override func mouseExited(with event: NSEvent) { hover=nil;picker?.highlighted=nil;needsDisplay=true }
     override func mouseDown(with e:NSEvent) {
         guard !track else { return }
         let p=convert(e.locationInWindow,from:nil)
+        if menuDown(p,option:e.modifierFlags.contains(.option)) {return}
         guard let t=find(p) else { return }
         feel.pointer=p; downPoint=p; moved=false;pressed=t
         paintLane = -1
@@ -386,6 +392,7 @@ extension Surface {
     override func mouseDragged(with e:NSEvent) {
         let p=convert(e.locationInWindow,from:nil)
         feel.pointer=p
+        if picker != nil {dragInMenu(p);return}
         if let t=pressed {
             if t.action == .takeAudio || t.action == .takeMIDI { dragFile(t,e) }
             else { drag(t,p) }
@@ -393,6 +400,7 @@ extension Surface {
     }
     override func mouseUp(with e:NSEvent) {
         let point=convert(e.locationInWindow,from:nil)
+        if picker != nil {menuUp(point);return}
         if let source=routing { finishRoute(from:source,at:point) }
         if pressed?.action == .takeAudio || pressed?.action == .takeMIDI {
             changed("Drag this button to a DAW or Finder to copy the selected range.")

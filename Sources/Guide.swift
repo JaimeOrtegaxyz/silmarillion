@@ -4,6 +4,10 @@ extension Surface {
     func hint() -> String {
         if let browser {return browser.phrases ? "Density changes the number of hits. Variation keeps the first onset. Both are reversible.":"Use the arrows to audition. O switches to the original sound. Return keeps the change."}
         if let source=routing { return routeHint(source) }
+        if let picker {
+            if picker.anchor.action == .derive {return "Replace the next section with a variation. Esc cancels. ⌘Z undoes the change."}
+            return "Type to find an item. Use ↑ and ↓ to move, Return to choose or Esc to cancel."
+        }
         if track {
             let how=["X  "+m.mapping(selected)[0].name+"    Y  "+m.mapping(selected)[1].name,
                      "Slide across a pad for notes, up for a harder strike",

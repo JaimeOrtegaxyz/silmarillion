@@ -13,11 +13,6 @@ let root=URL(fileURLWithPath:coreTour ? "build/Soundcheck":"build/Walkthrough")
 try FileManager.default.createDirectory(at:root,withIntermediateDirectories:true)
 var audio=[Float]()
 var l=[Float](repeating:0,count:quantum),r=l
-func choose(_ a:Action,_ n:Int) {
-    let item=NSMenuItem()
-    item.representedObject=a;item.tag=n
-    surface.choose(item)
-}
 func guide(_ line:String) {
     surface.changed(line)
     surface.noticeUntil=Double.greatestFiniteMagnitude
@@ -104,7 +99,7 @@ func showNewBank() throws {
         case 432:
             surface.changeEditor(.design)
             guide("07    Blend in a different grain source. The notes stay where you played them.")
-        case 456:choose(.material,1)
+        case 456:surface.choose(.material,1)
         case 528:
             surface.select(0);surface.changeEditor(.design)
             guide("08    Keep the beat. Change the kit that plays it.")
@@ -233,7 +228,7 @@ for frame in 0..<(26*fps) {
     case 384:
         surface.resample(3)
         for i in 0..<3 { m.edit(i) { $0.voice.muted=true } }
-        choose(.slices,5)
+        surface.choose(.slices,5)
         surface.inspectorTab=0
         guide("08    Chop that bar into 16 slices. Only the sampled pad is playing now.")
     case 432:

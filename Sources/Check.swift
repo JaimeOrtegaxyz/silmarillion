@@ -90,10 +90,7 @@ func preview() throws {
     precondition(!surface.isLinked(2,1))
     surface.revertEdit()
     precondition(surface.isLinked(2,1))
-    let item=NSMenuItem()
-    item.representedObject=Action.source
-    item.tag=0
-    surface.choose(item)
+    surface.choose(.source,0)
     precondition(!surface.isLinked(2,1))
     var feedback=Feedback()
     feedback.reduced=false
@@ -114,6 +111,18 @@ func preview() throws {
     surface.editor = .steps;surface.inspectorTab=0
     surface.selected=0;surface.rowKeys=true;surface.upper=false;surface.page=0
     try draw(1180,724,"inlet")
+    func showMenu(_ a:Action,_ name:String,_ width:Int=1180,_ height:Int=724) throws {
+        let trigger=surface.targets.first { $0.action==a }!
+        _=surface.designMenu(trigger) || surface.menu(for:trigger)
+        guard let menu=surface.picker else {preconditionFailure("missing menu")}
+        precondition(!menu.anchor.rect.intersects(menu.frame) && surface.bounds.contains(menu.frame))
+        surface.moveInMenu(CGPoint(x:menu.frame.midX,y:menu.row(min(2,menu.names.count-1)).midY))
+        try draw(width,height,name)
+        surface.dismissMenu()
+    }
+    try showMenu(.derive,"derive-open")
+    try showMenu(.preset,"preset-open")
+    try showMenu(.scale,"scale-open")
     try draw(920,622,"inlet-compact")
     surface.editor = .design
     try draw(1180,724,"kit")

@@ -101,20 +101,6 @@ extension Surface {
         }
     }
 
-    func popup(_ t:Target,_ choices:[String],_ current:Int = -1) {
-        menuSection=m.section
-        let menu=NSMenu()
-        for (i,name) in choices.enumerated() {
-            if t.action == .preset && [6,7,16].contains(i) {menu.addItem(.separator())}
-            let item=menu.addItem(withTitle:name,action:#selector(choose(_:)),keyEquivalent:"")
-            item.target=self; item.representedObject=t.action; item.tag=i
-            if i==current { item.state = .on }
-        }
-        pressed=nil
-        menu.popUp(positioning:nil,at:CGPoint(x:t.rect.minX,y:t.rect.maxY+3),in:self)
-        hover=nil
-        needsDisplay=true
-    }
     func menu(for t:Target)->Bool {
         let lane=m.lanes[selected], voice=lane.voice
         switch t.action {
@@ -123,7 +109,7 @@ extension Surface {
             let choices=Self.studyOrder.map { examples[$0] ?? Machine.presets[$0].name }
             let current=examples.first { $0.value==m.title }?.key ?? m.preset
             popup(t,choices,Self.studyOrder.firstIndex(of:current) ?? -1)
-        case .derive: popup(t,Machine.forms.map { $0+" → "+sections[(m.section+1)%4] })
+        case .derive: popup(t,Machine.forms)
         case .instrument(let i):openBrowser(i)
         case .axis(let i): popup(t,Axis.allCases.map { $0.name },m.mapping(selected)[i].rawValue)
         case .scale: popup(t,Machine.scales,m.scale)
@@ -166,9 +152,7 @@ extension Surface {
         }
         return true
     }
-    @objc func choose(_ item:NSMenuItem) {
-        guard let a=item.representedObject as? Action else { return }
-        let n=item.tag
+    func choose(_ a:Action,_ n:Int) {
         defer { needsDisplay=true }
         if designChoice(a,n) {return}
         switch a {
