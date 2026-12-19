@@ -1,12 +1,21 @@
-# Silmarillion
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo.svg" alt="Silmarillion" width="460">
+  </picture>
+</h1>
 
 A four-pad instrument for writing electronic music on a Mac trackpad. A pad can be a whole drum kit, a sliding bass, a chord that takes several bars to open, or a way of playing fragments of another pad. Each one has its own pattern. Everything runs locally. The only audio Silmarillion records is its own output.
 
+![Silmarillion with the built-in piece Inlet open: four pads, a step grid and the sound inspector](docs/silmarillion.png)
+
 ## Build and open
 
-Silmarillion requires macOS 14 or later and Xcode Command Line Tools. Run these commands from the project directory.
+Silmarillion requires macOS 14 or later and Xcode Command Line Tools.
 
 ```sh
+git clone https://github.com/JaimeOrtegaxyz/silmarillion.git
+cd silmarillion
 ./build.sh
 open build/Silmarillion.app
 ```
@@ -147,3 +156,7 @@ The walkthroughs render the instrument’s interface and audio offscreen in a gr
 For just the stereo performance, run `./Tests/walkthrough.sh --inlet --audio-only`. It writes `build/Inlet/Performance.wav` without FFmpeg. Generated files stay under `build/` and are ignored by Git.
 
 Inspired by the physical interaction in [@measure_plan’s MacBook clip](https://x.com/measure_plan/status/2134019220333535588).
+
+## License
+
+[MIT](LICENSE)
