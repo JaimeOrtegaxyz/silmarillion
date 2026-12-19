@@ -1,4 +1,5 @@
 import AppKit
+import CoreText
 
 extension NSColor {
     convenience init(_ rgb: Int) {
@@ -7,29 +8,93 @@ extension NSColor {
     }
     func alpha(_ a: Double) -> NSColor { withAlphaComponent(a) }
 }
-let paper = NSColor(0xf7f7f4), black = NSColor(0x20211f), muted = NSColor(0x616560)
-let face = NSColor(0xecece8), grid = NSColor(0xced0c9), white = NSColor.white
-let accent = NSColor(0x1f45ce), wash = NSColor(0xe6ebfa), hot = NSColor(0xed5324)
+let paper=NSColor(0xf7f7f5), white=NSColor.white
+let black=NSColor(0x20211f), muted=NSColor(0x62645f), secondary=NSColor(0x484a46)
+let face=NSColor(0xefefec), grid=NSColor(0xd7d8d3), edge=NSColor(0xc9cbc5)
+let accent=NSColor(0x2249cf), wash=NSColor(0xe4ebff), hot=NSColor(0xef521f)
+let selectedPaper=NSColor(0xf2f5ff), pressedFace=NSColor(0xe5e6e2)
+let inactiveTrack=NSColor(0xd0d2cc)
+
+// AppKit coordinates are points. Snap opposite edges independently so
+// adjacent columns meet at the same device pixel, even during resizes.
+func snap(_ x:Double)->Double {
+    guard let c=NSGraphicsContext.current?.cgContext else {return x.rounded()}
+    let s=abs(c.ctm.a)
+    return s>0 ? (x*s).rounded()/s:x.rounded()
+}
+extension CGRect {
+    var aligned:CGRect {
+        let a=snap(minX),b=snap(minY)
+        return CGRect(x:a,y:b,width:snap(maxX)-a,height:snap(maxY)-b)
+    }
+    func height(_ h:Double)->CGRect {
+        CGRect(x:minX,y:midY-h*0.5,width:width,height:h).aligned
+    }
+    func column(_ n:Int,of count:Int,gap:Double)->CGRect {
+        let w=(width+gap)/Double(count)
+        return CGRect(x:minX+w*Double(n),y:minY,width:w-gap,height:height).aligned
+    }
+}
 func box(_ r: CGRect, _ c: NSColor, _ radius: Double = 0) {
     c.setFill()
     if radius == 0 { r.fill() }
     else { NSBezierPath(roundedRect:r,xRadius:radius,yRadius:radius).fill() }
 }
-func frameBox(_ r: CGRect,_ fill: NSColor = white,_ border: NSColor = black,_ width: Double = 1) {
-    box(r,border)
-    box(r.insetBy(dx:width,dy:width),fill)
-}
 func dot(_ p: CGPoint, _ r: Double, _ c: NSColor) {
     c.setFill()
     NSBezierPath(ovalIn:CGRect(x:p.x-r,y:p.y-r,width:r*2,height:r*2)).fill()
 }
-func label(_ text: String,_ x: Double,_ y: Double,_ size: Double = 13,_ color: NSColor = black,
-           _ bold: Bool = false,_ align: Double = 0,_ mono: Bool = false) {
-    let font = mono ? NSFont.monospacedSystemFont(ofSize:size,weight:bold ? .semibold:.regular) :
-        NSFont.systemFont(ofSize:size,weight:bold ? .semibold:.regular)
-    let a: [NSAttributedString.Key:Any] = [.font:font,.foregroundColor:color]
-    let s = text.size(withAttributes:a)
-    text.draw(at:CGPoint(x:(x-align*s.width).rounded(),y:(y-s.height/2).rounded()),withAttributes:a)
+// Shape once for both measurement and drawing. The upper and lower edges of
+// the visible letters are different from AppKit's line fragment bounds.
+private final class Typeset {
+    struct Run {
+        let line:CTLine
+        let width:Double
+        let baseline:Double
+    }
+    static let shared=Typeset()
+    struct Face:Hashable {let size:Double;let strong,mono,digits:Bool}
+    struct Key:Hashable {let text:String;let face:Face}
+    var cache=[Key:Run]()
+    var fonts=[Face:NSFont]()
+    func run(_ text:String,_ size:Double,_ strong:Bool,_ mono:Bool)->Run {
+        let digits=mono && text.utf8.allSatisfy {($0>=48 && $0<=57) || $0==45 || $0==46 || $0==43 || $0==37}
+        let face=Face(size:size,strong:strong,mono:mono,digits:digits)
+        let index=Key(text:text,face:face)
+        if let run=cache[index] {return run}
+        let weight:NSFont.Weight=strong ? .medium:.regular
+        let font=fonts[face] ?? (digits ? NSFont.monospacedDigitSystemFont(ofSize:size,weight:weight):
+                                mono ? NSFont.monospacedSystemFont(ofSize:size,weight:weight):
+                                NSFont.systemFont(ofSize:size,weight:weight))
+        fonts[face]=font
+        let attributed=NSAttributedString(string:text,attributes:[
+            .font:font,
+            NSAttributedString.Key(kCTForegroundColorFromContextAttributeName as String):true
+        ])
+        let line=CTLineCreateWithAttributedString(attributed)
+        let width=CTLineGetTypographicBounds(line,nil,nil,nil)
+        let result=Run(line:line,width:width,baseline:font.capHeight*0.5)
+        if cache.count>2400 {cache.removeAll(keepingCapacity:true)}
+        cache[index]=result
+        return result
+    }
+}
+func measure(_ text:String,_ size:Double=13,_ strong:Bool=false,_ mono:Bool=false)->Double {
+    Typeset.shared.run(text,size,strong,mono).width
+}
+func label(_ text:String,_ x:Double,_ y:Double,_ size:Double=13,_ color:NSColor=black,
+           _ strong:Bool=false,_ align:Double=0,_ mono:Bool=false) {
+    guard !text.isEmpty,let cg=NSGraphicsContext.current?.cgContext else {return}
+    let run=Typeset.shared.run(text,size,strong,mono)
+    let origin=snap(x-align*run.width),base=snap(y+run.baseline)
+    cg.saveGState()
+    cg.setFillColor(color.cgColor)
+    cg.translateBy(x:origin,y:base)
+    cg.scaleBy(x:1,y:-1)
+    cg.textMatrix = .identity
+    cg.textPosition = .zero
+    CTLineDraw(run.line,cg)
+    cg.restoreGState()
 }
 func polygon(_ points: [CGPoint],_ color: NSColor) {
     let p = NSBezierPath()
@@ -51,21 +116,25 @@ func emblem(_ cg: CGContext,_ p: CGPoint,_ scale: Double,_ color: NSColor) {
     cg.restoreGState()
 }
 
-func outline(_ r: CGRect,_ fill: NSColor,_ stroke: NSColor = grid,_ radius: Double = 5) {
-    box(r,stroke,radius)
-    box(r.insetBy(dx:1,dy:1),fill,max(0,radius-1))
+func outline(_ r:CGRect,_ fill:NSColor,_ stroke:NSColor=edge,_ radius:Double=6) {
+    let rect=r.aligned
+    box(rect,stroke,radius)
+    box(rect.insetBy(dx:1,dy:1),fill,max(0,radius-1))
 }
 
-func chevron(_ x: Double,_ y: Double,_ c: NSColor = muted) {
+func pen(_ points:[CGPoint],_ color:NSColor,_ width:Double=1.4,closed:Bool=false) {
     let path=NSBezierPath()
-    path.move(to:CGPoint(x:x-3.5,y:y-1.5))
-    path.line(to:CGPoint(x:x,y:y+1.5))
-    path.line(to:CGPoint(x:x+3.5,y:y-1.5))
-    path.lineWidth=1.4
-    path.lineCapStyle = .round
-    path.lineJoinStyle = .round
-    c.setStroke()
-    path.stroke()
+    path.move(to:points[0]);for p in points.dropFirst(){path.line(to:p)}
+    if closed {path.close()}
+    path.lineWidth=width;path.lineCapStyle = .round;path.lineJoinStyle = .round
+    color.setStroke();path.stroke()
+}
+func chevron(_ x:Double,_ y:Double,_ c:NSColor=muted,up:Bool=false) {
+    let h:Double=up ? -1:1
+    pen([CGPoint(x:x-3.5,y:y-1.5*h),CGPoint(x:x,y:y+1.75*h),CGPoint(x:x+3.5,y:y-1.5*h)],c,1.4)
+}
+func tickMark(_ x:Double,_ y:Double,_ c:NSColor) {
+    pen([CGPoint(x:x-4.5,y:y),CGPoint(x:x-1.6,y:y+3),CGPoint(x:x+4.5,y:y-3.5)],c,1.65)
 }
 
 // Render a dry strike with the instrument itself. Reuse peaks until one of
@@ -149,10 +218,15 @@ final class Waveform {
     }
 }
 
-func clipped(_ value:String,width:Double,size:Double) -> String {
-    let attributes:[NSAttributedString.Key:Any]=[.font:NSFont.systemFont(ofSize:size)]
-    if value.size(withAttributes:attributes).width <= width { return value }
-    var text=String(value.prefix(128))
-    while !text.isEmpty && (text+"…").size(withAttributes:attributes).width > width { text.removeLast() }
-    return text+"…"
+func clipped(_ value:String,width:Double,size:Double,strong:Bool=false,mono:Bool=false)->String {
+    if measure(value,size,strong,mono)<=width {return value}
+    let ellipsis="…"
+    if measure(ellipsis,size,strong,mono)>width {return ""}
+    var left=0,right=min(128,value.count)
+    while left<right {
+        let mid=(left+right+1)/2
+        if measure(String(value.prefix(mid))+ellipsis,size,strong,mono)<=width {left=mid}
+        else {right=mid-1}
+    }
+    return String(value.prefix(left))+ellipsis
 }
