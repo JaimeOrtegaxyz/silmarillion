@@ -29,7 +29,7 @@ extension Surface:NSDraggingSource {
         let current=from+(to-from)*progress
         let dx=w/Double(max(1,takePeaks.count))
         for (n,value) in takePeaks.enumerated() {
-            let h=max(1,Double(value)*(wave.height-14))
+            let h=max(1,Double(value)*(Double(wave.height)-14))
             let t=Double(n)/Double(takePeaks.count)
             let ink:NSColor=t<from || t>to ? muted:t<current ? hot:white
             box(CGRect(x:wave.minX+dx*Double(n),y:wave.midY-h/2,width:max(1,dx-0.5),height:h),ink)

@@ -164,7 +164,7 @@ class Surface: NSView {
         let right=w-margin
         if browser != nil {
             let status=now<noticeUntil ? notice:hint()
-            label(clipped(status,width:w-margin*2-120,size:12),margin,cy,12,muted)
+            label(clipped(status,width:Double(w)-margin*2-120,size:12),margin,cy,12,muted)
             shortcutLegend([(.letter("Space"),m.playing ? "Stop":"Play")],right-80,cy)
             return
         }
@@ -182,7 +182,7 @@ class Surface: NSView {
                                          (.letter("N"),rowKeys ? "Resonator":"Play pad")]
             shortcutLegend(hints,margin,cy)
         } else {
-            label(clipped(status,width:w-margin*2-286,size:12),margin,cy,12,now<noticeUntil ? accent:muted)
+            label(clipped(status,width:Double(w)-margin*2-286,size:12),margin,cy,12,now<noticeUntil ? accent:muted)
         }
     }
 
@@ -407,7 +407,7 @@ class Surface: NSView {
             let touch=m.gestures.values.contains(where:{$0.lane==row && $0.lastNote==i}) || (preview && (held.contains(noteKeys[i].lowercased()) || mouseKey==i))
             let color=playing || touch ? hot:over ? accent:kit[i].level==0 ? grid:ink
             if over || touch {box(rect,accent.alpha(0.08),3)}
-            if i>0 {box(CGRect(x:snap(x),y:rect.minY+2,width:1,height:rect.height-17),grid.alpha(0.77))}
+            if i>0 {box(CGRect(x:snap(x),y:Double(rect.minY)+2,width:1,height:Double(rect.height)-17),grid.alpha(0.77))}
             let h=rect.height-19
             let samples=trace.peaks
             let path=NSBezierPath()

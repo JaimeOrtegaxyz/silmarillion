@@ -126,7 +126,7 @@ extension Surface {
     }
     private func kitEditor(_ r:CGRect,_ kit:Kit) {
         let gap=layoutMetrics.compact ? 8.0:12.0
-        let w=(r.width-gap*3)/4,h=(r.height-56-gap)/2
+        let w=(r.width-gap*3)/4,h=(Double(r.height)-56-gap)/2
         for i in 0..<8 {
             let x=r.minX+Double(i%4)*(gap+w),y=r.minY+7+Double(i/4)*(h+gap)
             let cell=CGRect(x:x,y:y,width:w,height:h).aligned
