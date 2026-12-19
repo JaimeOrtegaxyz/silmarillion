@@ -1,0 +1,2487 @@
+{
+  "axes" : [
+    0,
+    1
+  ],
+  "bpm" : 120,
+  "chain" : false,
+  "clips" : {
+
+  },
+  "groove" : {
+    "bars" : [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cycle" : 8,
+    "echo" : 0.113,
+    "feedback" : 0.43,
+    "order" : [
+      0,
+      1,
+      2,
+      3
+    ],
+    "padModes" : {
+      "0" : 1,
+      "1" : 1,
+      "2" : 1,
+      "3" : 1
+    },
+    "playMode" : 0,
+    "quantize" : 0.65,
+    "seed" : 8663,
+    "swing" : 0.21,
+    "transpose" : 2
+  },
+  "lanes" : [
+    {
+      "bits" : 54453,
+      "length" : 16,
+      "locks" : {
+        "0" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 0,
+          "nudge" : 0,
+          "rolls" : 1,
+          "stack" : 4,
+          "velocity" : 1.01
+        },
+        "10" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 0,
+          "nudge" : 0,
+          "rolls" : 1,
+          "stack" : 4,
+          "velocity" : 0.96
+        },
+        "12" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 1,
+          "nudge" : 0,
+          "rolls" : 1,
+          "velocity" : 1.06
+        },
+        "14" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 3,
+          "nudge" : 0,
+          "rolls" : 1,
+          "velocity" : 0.52
+        },
+        "15" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 5,
+          "nudge" : 0,
+          "rolls" : 3,
+          "velocity" : 0.47
+        },
+        "2" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 2,
+          "nudge" : 0,
+          "rolls" : 1,
+          "velocity" : 0.53
+        },
+        "4" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 1,
+          "nudge" : 0.13,
+          "rolls" : 1,
+          "stack" : 4,
+          "velocity" : 0.92
+        },
+        "5" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 2,
+          "nudge" : 0,
+          "rolls" : 1,
+          "velocity" : 0.34
+        },
+        "7" : {
+          "chance" : 1,
+          "condition" : 0,
+          "note" : 0,
+          "nudge" : 0,
+          "rolls" : 1,
+          "velocity" : 0.74
+        }
+      },
+      "patch" : {
+        "colour" : 0.5,
+        "design" : {
+          "attack" : 0,
+          "drift" : 0.32,
+          "drive" : 0.19,
+          "gate" : 4,
+          "harmony" : 0,
+          "layer" : 0,
+          "play" : 0,
+          "reel" : 0,
+          "response" : 0.52,
+          "scan" : 0.5,
+          "space" : 0.18,
+          "texture" : 0.46,
+          "width" : 0.64,
+          "window" : 0.58
+        },
+        "end" : 1,
+        "kit" : {
+          "name" : "Depot",
+          "slots" : [
+            {
+              "colour" : 0.64,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.24,
+                "drive" : 0.44,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.11,
+                "play" : 0,
+                "reel" : 4,
+                "response" : 0.48,
+                "scan" : 0.24,
+                "space" : 0.03,
+                "texture" : 0.71,
+                "width" : 0.1,
+                "window" : 0.13
+              },
+              "family" : 0,
+              "model" : 9,
+              "name" : "Ram",
+              "tail" : 0.34,
+              "tone" : 0.77,
+              "tune" : 1
+            },
+            {
+              "colour" : 0.61,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.48,
+                "drive" : 0.51,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.24,
+                "play" : 0,
+                "reel" : 4,
+                "response" : 0.48,
+                "scan" : 0.48,
+                "space" : 0.36,
+                "texture" : 0.82,
+                "width" : 0.68,
+                "window" : 0.44
+              },
+              "family" : 0,
+              "model" : 10,
+              "name" : "Tarmac",
+              "tail" : 0.53,
+              "tone" : 0.31,
+              "tune" : -11
+            },
+            {
+              "colour" : 0.78,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.09,
+                "drive" : 0.12,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.28,
+                "play" : 0,
+                "reel" : 2,
+                "response" : 0.48,
+                "scan" : 0.52,
+                "space" : 0.36,
+                "texture" : 0.66,
+                "width" : 0.55,
+                "window" : 0.33
+              },
+              "family" : 0,
+              "model" : 12,
+              "name" : "Tack",
+              "tail" : 0.52,
+              "tone" : 0.65,
+              "tune" : 0
+            },
+            {
+              "colour" : 0.11,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.77,
+                "drive" : 0.31,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.67,
+                "play" : 3,
+                "reel" : 5,
+                "response" : 0.66,
+                "scan" : 0.18,
+                "space" : 0.44,
+                "texture" : 0.58,
+                "width" : 0.72,
+                "window" : 0.1
+              },
+              "family" : 0,
+              "model" : 12,
+              "name" : "Gravel",
+              "tail" : 0.67,
+              "tone" : 0.19,
+              "tune" : -17
+            },
+            {
+              "colour" : 0.78,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.33,
+                "drive" : 0.08,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.32,
+                "play" : 0,
+                "reel" : 3,
+                "response" : 0.48,
+                "scan" : 0.18,
+                "space" : 0.43,
+                "texture" : 0.93,
+                "width" : 0.77,
+                "window" : 0.2
+              },
+              "family" : 0,
+              "model" : 10,
+              "name" : "Paper",
+              "tail" : 0.29,
+              "tone" : 0.76,
+              "tune" : -6
+            },
+            {
+              "colour" : 0.77,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.71,
+                "drive" : 0.23,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.49,
+                "play" : 0,
+                "reel" : 5,
+                "response" : 0.48,
+                "scan" : 0.37,
+                "space" : 0.22,
+                "texture" : 0.56,
+                "width" : 0.83,
+                "window" : 0.18
+              },
+              "family" : 5,
+              "model" : 24,
+              "name" : "Shear",
+              "tail" : 0.27,
+              "tone" : 0.47,
+              "tune" : -5
+            },
+            {
+              "colour" : 0.91,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.72,
+                "drive" : 0.17,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.64,
+                "play" : 3,
+                "reel" : 3,
+                "response" : 0.48,
+                "scan" : 0.18,
+                "space" : 0.27,
+                "texture" : 0.31,
+                "width" : 0.87,
+                "window" : 0.49
+              },
+              "family" : 5,
+              "model" : 24,
+              "name" : "Rattle",
+              "tail" : 0.19,
+              "tone" : 0.85,
+              "tune" : 8
+            },
+            {
+              "colour" : 0.82,
+              "design" : {
+                "attack" : 0,
+                "drift" : 0.78,
+                "drive" : 0.59,
+                "gate" : 4,
+                "harmony" : 0,
+                "layer" : 0.37,
+                "play" : 4,
+                "reel" : 5,
+                "response" : 0.81,
+                "scan" : 0.36,
+                "space" : 0.17,
+                "texture" : 0.98,
+                "width" : 0.73,
+                "window" : 0.08
+              },
+              "family" : 5,
+              "model" : 23,
+              "name" : "Serrate",
+              "tail" : 0.19,
+              "tone" : 0.74,
+              "tune" : 0
+            }
+          ],
+          "trims" : {
+            "1" : {
+              "level" : 82,
+              "pan" : 0,
+              "tune" : 4
+            }
+          }
+        },
+        "label" : "Depot",
+        "pan" : 0,
+        "pinned" : false,
+        "reverse" : false,
+        "slices" : 1,
+        "sound" : 9,
+        "start" : 0,
+        "tune" : 0
+      },
+      "shift" : 0,
+      "sound" : {
+        "contour" : 0,
+        "delay" : 0,
+        "gain" : 0.8,
+        "muted" : false,
+        "rule" : 0,
+        "source" : 0,
+        "tail" : 0.5
+      },
+      "tone" : 0.5
+    },
+    {
+      "bits" : 19625,
+      "length" : 16,
+      "locks" : {
+        "0" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 2,
+          "note" : 0,
+          "nudge" : 0,
+          "rolls" : 1,
+          "velocity" : 0.94
+        },
+        "10" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 0.75,
+          "note" : 2,
+          "nudge" : 0.00025085449218749997,
+          "rolls" : 1,
+          "velocity" : 0.4539280395507813
+        },
+        "11" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 2.5,
+          "note" : 3,
+          "nudge" : 0.09759999999999995,
+          "rolls" : 1,
+          "velocity" : 0.752615219116211
+        },
+        "14" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 1.75,
+          "note" : 4,
+          "nudge" : 0,
+          "rolls" : 1,
+          "velocity" : 0.72
+        },
+        "3" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 2.5,
+          "note" : 6,
+          "nudge" : -0.09759999999999995,
+          "rolls" : 1,
+          "velocity" : 0.4931539184570312
+        },
+        "5" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 2.5,
+          "note" : 5,
+          "nudge" : -0.09759999999999995,
+          "rolls" : 1,
+          "velocity" : 0.7138788040161133
+        },
+        "7" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 3,
+          "note" : 1,
+          "nudge" : 0.09759999999999995,
+          "rolls" : 1,
+          "velocity" : 0.8266749206542968
+        }
+      },
+      "patch" : {
+        "colour" : 0.69,
+        "design" : {
+          "attack" : 0.03,
+          "drift" : 0.47,
+          "drive" : 0.36,
+          "gate" : 3,
+          "harmony" : 0,
+          "layer" : 0.25,
+          "play" : 2,
+          "reel" : 4,
+          "response" : 0.34,
+          "scan" : 0.1,
+          "space" : 0.14,
+          "texture" : 0.55,
+          "width" : 0.59,
+          "window" : 0.68
+        },
+        "end" : 1,
+        "label" : "Hull",
+        "pan" : 0,
+        "pinned" : false,
+        "reverse" : false,
+        "slices" : 1,
+        "sound" : 13,
+        "start" : 0,
+        "tune" : -12
+      },
+      "shift" : 0,
+      "sound" : {
+        "contour" : 0,
+        "delay" : 0,
+        "gain" : 0.74,
+        "muted" : false,
+        "rule" : 0,
+        "source" : 0,
+        "tail" : 0.34
+      },
+      "tone" : 0.41
+    },
+    {
+      "bits" : 4259969,
+      "length" : 32,
+      "locks" : {
+        "0" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 6,
+          "note" : 0,
+          "nudge" : 0,
+          "rolls" : 1,
+          "stack" : 784,
+          "velocity" : 0.81
+        },
+        "16" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 5,
+          "note" : 5,
+          "nudge" : 0,
+          "rolls" : 1,
+          "stack" : 4736,
+          "velocity" : 0.85
+        },
+        "22" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 9,
+          "note" : 3,
+          "nudge" : 0,
+          "rolls" : 1,
+          "stack" : 2688,
+          "velocity" : 0.78
+        },
+        "7" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 6.5,
+          "note" : 4,
+          "nudge" : 0,
+          "rolls" : 1,
+          "stack" : 576,
+          "velocity" : 0.69
+        }
+      },
+      "patch" : {
+        "colour" : 0.48,
+        "design" : {
+          "attack" : 0.11,
+          "drift" : 0.48,
+          "drive" : 0.09,
+          "gate" : 4,
+          "harmony" : 0,
+          "layer" : 0.26,
+          "play" : 0,
+          "reel" : 2,
+          "response" : 0.48,
+          "scan" : 0.74,
+          "space" : 0.66,
+          "texture" : 0.42,
+          "width" : 0.83,
+          "window" : 0.63
+        },
+        "end" : 1,
+        "label" : "Wick",
+        "pan" : 0.11,
+        "pinned" : false,
+        "reverse" : false,
+        "slices" : 1,
+        "sound" : 16,
+        "start" : 0,
+        "tune" : 0
+      },
+      "shift" : 0,
+      "sound" : {
+        "contour" : 0,
+        "delay" : 0,
+        "gain" : 0.55,
+        "muted" : false,
+        "rule" : 0,
+        "source" : 0,
+        "tail" : 0.44
+      },
+      "tone" : 0.39
+    },
+    {
+      "bits" : 65537,
+      "connection" : {
+        "amount" : 0.49,
+        "input" : 0,
+        "mode" : 1
+      },
+      "length" : 32,
+      "locks" : {
+        "0" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 14.625,
+          "note" : 0,
+          "nudge" : -3.4999999911633493e-07,
+          "rolls" : 1,
+          "tone" : 0.33,
+          "velocity" : 0.6374
+        },
+        "16" : {
+          "chance" : 1,
+          "condition" : 0,
+          "gate" : 14,
+          "note" : 3,
+          "nudge" : -3.4999999911633493e-07,
+          "rolls" : 1,
+          "tone" : 0.48,
+          "velocity" : 0.7544
+        }
+      },
+      "motion" : {
+        "0" : {
+          "0" : -0.04290362473639919,
+          "1" : 0.06650092955754344,
+          "10" : 0.33628144528066733,
+          "11" : 0.26052758165154827,
+          "12" : 0.16920947309442946,
+          "13" : 0.06650092955754361,
+          "14" : -0.04290362473639914,
+          "16" : -0.06655089175435086,
+          "17" : 0.03015572578425607,
+          "18" : 0.11412179403483469,
+          "19" : 0.1771281292110204,
+          "2" : 0.16920947309442952,
+          "20" : 0.21300723223481777,
+          "21" : 0.21824700651784745,
+          "22" : 0.1923345464456323,
+          "23" : 0.13780634415276616,
+          "24" : 0.06000000000000005,
+          "25" : -0.03346825893831684,
+          "26" : -0.1334491082456491,
+          "27" : -0.23015572578425592,
+          "28" : -0.31412179403483453,
+          "29" : -0.3771281292110203,
+          "3" : 0.26052758165154827,
+          "30" : -0.39233454644563215,
+          "31" : 0,
+          "4" : 0.33628144528066733,
+          "5" : 0.3930086375843495,
+          "6" : 0.428116370305003,
+          "7" : 0.44,
+          "8" : 0.428116370305003,
+          "9" : 0.3930086375843496
+        }
+      },
+      "patch" : {
+        "colour" : 0.44,
+        "design" : {
+          "attack" : 0.46,
+          "drift" : 0.38,
+          "drive" : 0.09,
+          "gate" : 14,
+          "harmony" : 4,
+          "layer" : 0.88,
+          "play" : 1,
+          "reel" : 1,
+          "response" : 0.48,
+          "scan" : 0.21000000000000002,
+          "space" : 0.82,
+          "texture" : 0.34,
+          "width" : 0.77,
+          "window" : 0.96
+        },
+        "end" : 1,
+        "label" : "Littoral",
+        "pan" : -0.07,
+        "pinned" : false,
+        "reverse" : false,
+        "slices" : 1,
+        "sound" : 17,
+        "start" : 0,
+        "tune" : -12
+      },
+      "shift" : 0,
+      "sound" : {
+        "contour" : 0,
+        "delay" : 0,
+        "gain" : 0.51,
+        "muted" : false,
+        "rule" : 0,
+        "source" : 0,
+        "tail" : 0.57
+      },
+      "tone" : 0.29
+    }
+  ],
+  "preset" : 9,
+  "room" : 0.53,
+  "root" : 0,
+  "scale" : 6,
+  "scatter" : 0.045,
+  "section" : 0,
+  "sections" : [
+    [
+      {
+        "bits" : 54453,
+        "length" : 16,
+        "locks" : {
+          "0" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 0,
+            "nudge" : 0,
+            "rolls" : 1,
+            "stack" : 4,
+            "velocity" : 1.01
+          },
+          "10" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 0,
+            "nudge" : 0,
+            "rolls" : 1,
+            "stack" : 4,
+            "velocity" : 0.96
+          },
+          "12" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 1,
+            "nudge" : 0,
+            "rolls" : 1,
+            "velocity" : 1.06
+          },
+          "14" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 3,
+            "nudge" : 0,
+            "rolls" : 1,
+            "velocity" : 0.52
+          },
+          "15" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 5,
+            "nudge" : 0,
+            "rolls" : 3,
+            "velocity" : 0.47
+          },
+          "2" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 2,
+            "nudge" : 0,
+            "rolls" : 1,
+            "velocity" : 0.53
+          },
+          "4" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 1,
+            "nudge" : 0.13,
+            "rolls" : 1,
+            "stack" : 4,
+            "velocity" : 0.92
+          },
+          "5" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 2,
+            "nudge" : 0,
+            "rolls" : 1,
+            "velocity" : 0.34
+          },
+          "7" : {
+            "chance" : 1,
+            "condition" : 0,
+            "note" : 0,
+            "nudge" : 0,
+            "rolls" : 1,
+            "velocity" : 0.74
+          }
+        },
+        "patch" : {
+          "colour" : 0.5,
+          "design" : {
+            "attack" : 0,
+            "drift" : 0.32,
+            "drive" : 0.19,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0,
+            "play" : 0,
+            "reel" : 0,
+            "response" : 0.52,
+            "scan" : 0.5,
+            "space" : 0.18,
+            "texture" : 0.46,
+            "width" : 0.64,
+            "window" : 0.58
+          },
+          "end" : 1,
+          "kit" : {
+            "name" : "Depot",
+            "slots" : [
+              {
+                "colour" : 0.64,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.24,
+                  "drive" : 0.44,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.11,
+                  "play" : 0,
+                  "reel" : 4,
+                  "response" : 0.48,
+                  "scan" : 0.24,
+                  "space" : 0.03,
+                  "texture" : 0.71,
+                  "width" : 0.1,
+                  "window" : 0.13
+                },
+                "family" : 0,
+                "model" : 9,
+                "name" : "Ram",
+                "tail" : 0.34,
+                "tone" : 0.77,
+                "tune" : 1
+              },
+              {
+                "colour" : 0.61,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.48,
+                  "drive" : 0.51,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.24,
+                  "play" : 0,
+                  "reel" : 4,
+                  "response" : 0.48,
+                  "scan" : 0.48,
+                  "space" : 0.36,
+                  "texture" : 0.82,
+                  "width" : 0.68,
+                  "window" : 0.44
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Tarmac",
+                "tail" : 0.53,
+                "tone" : 0.31,
+                "tune" : -11
+              },
+              {
+                "colour" : 0.78,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.09,
+                  "drive" : 0.12,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.28,
+                  "play" : 0,
+                  "reel" : 2,
+                  "response" : 0.48,
+                  "scan" : 0.52,
+                  "space" : 0.36,
+                  "texture" : 0.66,
+                  "width" : 0.55,
+                  "window" : 0.33
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Tack",
+                "tail" : 0.52,
+                "tone" : 0.65,
+                "tune" : 0
+              },
+              {
+                "colour" : 0.11,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.77,
+                  "drive" : 0.31,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.67,
+                  "play" : 3,
+                  "reel" : 5,
+                  "response" : 0.66,
+                  "scan" : 0.18,
+                  "space" : 0.44,
+                  "texture" : 0.58,
+                  "width" : 0.72,
+                  "window" : 0.1
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Gravel",
+                "tail" : 0.67,
+                "tone" : 0.19,
+                "tune" : -17
+              },
+              {
+                "colour" : 0.78,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.33,
+                  "drive" : 0.08,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.32,
+                  "play" : 0,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.18,
+                  "space" : 0.43,
+                  "texture" : 0.93,
+                  "width" : 0.77,
+                  "window" : 0.2
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Paper",
+                "tail" : 0.29,
+                "tone" : 0.76,
+                "tune" : -6
+              },
+              {
+                "colour" : 0.77,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.71,
+                  "drive" : 0.23,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.49,
+                  "play" : 0,
+                  "reel" : 5,
+                  "response" : 0.48,
+                  "scan" : 0.37,
+                  "space" : 0.22,
+                  "texture" : 0.56,
+                  "width" : 0.83,
+                  "window" : 0.18
+                },
+                "family" : 5,
+                "model" : 24,
+                "name" : "Shear",
+                "tail" : 0.27,
+                "tone" : 0.47,
+                "tune" : -5
+              },
+              {
+                "colour" : 0.91,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.72,
+                  "drive" : 0.17,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.64,
+                  "play" : 3,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.18,
+                  "space" : 0.27,
+                  "texture" : 0.31,
+                  "width" : 0.87,
+                  "window" : 0.49
+                },
+                "family" : 5,
+                "model" : 24,
+                "name" : "Rattle",
+                "tail" : 0.19,
+                "tone" : 0.85,
+                "tune" : 8
+              },
+              {
+                "colour" : 0.82,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.78,
+                  "drive" : 0.59,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.37,
+                  "play" : 4,
+                  "reel" : 5,
+                  "response" : 0.81,
+                  "scan" : 0.36,
+                  "space" : 0.17,
+                  "texture" : 0.98,
+                  "width" : 0.73,
+                  "window" : 0.08
+                },
+                "family" : 5,
+                "model" : 23,
+                "name" : "Serrate",
+                "tail" : 0.19,
+                "tone" : 0.74,
+                "tune" : 0
+              }
+            ],
+            "trims" : {
+              "1" : {
+                "level" : 82,
+                "pan" : 0,
+                "tune" : 4
+              }
+            }
+          },
+          "label" : "Depot",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 9,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.8,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.5
+        },
+        "tone" : 0.5
+      },
+      {
+        "bits" : 19625,
+        "length" : 16,
+        "locks" : {
+          "0" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 2,
+            "note" : 0,
+            "nudge" : 0,
+            "rolls" : 1,
+            "velocity" : 0.94
+          },
+          "10" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 0.75,
+            "note" : 2,
+            "nudge" : 0.00025085449218749997,
+            "rolls" : 1,
+            "velocity" : 0.4539280395507813
+          },
+          "11" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 2.5,
+            "note" : 3,
+            "nudge" : 0.09759999999999995,
+            "rolls" : 1,
+            "velocity" : 0.752615219116211
+          },
+          "14" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 1.75,
+            "note" : 4,
+            "nudge" : 0,
+            "rolls" : 1,
+            "velocity" : 0.72
+          },
+          "3" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 2.5,
+            "note" : 6,
+            "nudge" : -0.09759999999999995,
+            "rolls" : 1,
+            "velocity" : 0.4931539184570312
+          },
+          "5" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 2.5,
+            "note" : 5,
+            "nudge" : -0.09759999999999995,
+            "rolls" : 1,
+            "velocity" : 0.7138788040161133
+          },
+          "7" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 3,
+            "note" : 1,
+            "nudge" : 0.09759999999999995,
+            "rolls" : 1,
+            "velocity" : 0.8266749206542968
+          }
+        },
+        "patch" : {
+          "colour" : 0.69,
+          "design" : {
+            "attack" : 0.03,
+            "drift" : 0.47,
+            "drive" : 0.36,
+            "gate" : 3,
+            "harmony" : 0,
+            "layer" : 0.25,
+            "play" : 2,
+            "reel" : 4,
+            "response" : 0.34,
+            "scan" : 0.1,
+            "space" : 0.14,
+            "texture" : 0.55,
+            "width" : 0.59,
+            "window" : 0.68
+          },
+          "end" : 1,
+          "label" : "Hull",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 13,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.74,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.34
+        },
+        "tone" : 0.41
+      },
+      {
+        "bits" : 4259969,
+        "length" : 32,
+        "locks" : {
+          "0" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 6,
+            "note" : 0,
+            "nudge" : 0,
+            "rolls" : 1,
+            "stack" : 784,
+            "velocity" : 0.81
+          },
+          "16" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 5,
+            "note" : 5,
+            "nudge" : 0,
+            "rolls" : 1,
+            "stack" : 4736,
+            "velocity" : 0.85
+          },
+          "22" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 9,
+            "note" : 3,
+            "nudge" : 0,
+            "rolls" : 1,
+            "stack" : 2688,
+            "velocity" : 0.78
+          },
+          "7" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 6.5,
+            "note" : 4,
+            "nudge" : 0,
+            "rolls" : 1,
+            "stack" : 576,
+            "velocity" : 0.69
+          }
+        },
+        "patch" : {
+          "colour" : 0.48,
+          "design" : {
+            "attack" : 0.11,
+            "drift" : 0.48,
+            "drive" : 0.09,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0.26,
+            "play" : 0,
+            "reel" : 2,
+            "response" : 0.48,
+            "scan" : 0.74,
+            "space" : 0.66,
+            "texture" : 0.42,
+            "width" : 0.83,
+            "window" : 0.63
+          },
+          "end" : 1,
+          "label" : "Wick",
+          "pan" : 0.11,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 16,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.55,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.44
+        },
+        "tone" : 0.39
+      },
+      {
+        "bits" : 65537,
+        "connection" : {
+          "amount" : 0.49,
+          "input" : 0,
+          "mode" : 1
+        },
+        "length" : 32,
+        "locks" : {
+          "0" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 14.625,
+            "note" : 0,
+            "nudge" : -3.4999999911633493e-07,
+            "rolls" : 1,
+            "tone" : 0.33,
+            "velocity" : 0.6374
+          },
+          "16" : {
+            "chance" : 1,
+            "condition" : 0,
+            "gate" : 14,
+            "note" : 3,
+            "nudge" : -3.4999999911633493e-07,
+            "rolls" : 1,
+            "tone" : 0.48,
+            "velocity" : 0.7544
+          }
+        },
+        "motion" : {
+          "0" : {
+            "0" : -0.04290362473639919,
+            "1" : 0.06650092955754344,
+            "10" : 0.33628144528066733,
+            "11" : 0.26052758165154827,
+            "12" : 0.16920947309442946,
+            "13" : 0.06650092955754361,
+            "14" : -0.04290362473639914,
+            "16" : -0.06655089175435086,
+            "17" : 0.03015572578425607,
+            "18" : 0.11412179403483469,
+            "19" : 0.1771281292110204,
+            "2" : 0.16920947309442952,
+            "20" : 0.21300723223481777,
+            "21" : 0.21824700651784745,
+            "22" : 0.1923345464456323,
+            "23" : 0.13780634415276616,
+            "24" : 0.06000000000000005,
+            "25" : -0.03346825893831684,
+            "26" : -0.1334491082456491,
+            "27" : -0.23015572578425592,
+            "28" : -0.31412179403483453,
+            "29" : -0.3771281292110203,
+            "3" : 0.26052758165154827,
+            "30" : -0.39233454644563215,
+            "31" : 0,
+            "4" : 0.33628144528066733,
+            "5" : 0.3930086375843495,
+            "6" : 0.428116370305003,
+            "7" : 0.44,
+            "8" : 0.428116370305003,
+            "9" : 0.3930086375843496
+          }
+        },
+        "patch" : {
+          "colour" : 0.44,
+          "design" : {
+            "attack" : 0.46,
+            "drift" : 0.38,
+            "drive" : 0.09,
+            "gate" : 14,
+            "harmony" : 4,
+            "layer" : 0.88,
+            "play" : 1,
+            "reel" : 1,
+            "response" : 0.48,
+            "scan" : 0.21000000000000002,
+            "space" : 0.82,
+            "texture" : 0.34,
+            "width" : 0.77,
+            "window" : 0.96
+          },
+          "end" : 1,
+          "label" : "Littoral",
+          "pan" : -0.07,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 17,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.51,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.57
+        },
+        "tone" : 0.29
+      }
+    ],
+    [
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.5,
+          "design" : {
+            "attack" : 0,
+            "drift" : 0.32,
+            "drive" : 0.19,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0,
+            "play" : 0,
+            "reel" : 0,
+            "response" : 0.52,
+            "scan" : 0.5,
+            "space" : 0.18,
+            "texture" : 0.46,
+            "width" : 0.64,
+            "window" : 0.58
+          },
+          "end" : 1,
+          "kit" : {
+            "name" : "Break",
+            "slots" : [
+              {
+                "colour" : 0.35,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.04,
+                  "drive" : 0.24,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0,
+                  "play" : 0,
+                  "reel" : 0,
+                  "response" : 0.48,
+                  "scan" : 0.5,
+                  "space" : 0.04,
+                  "texture" : 0.38,
+                  "width" : 0,
+                  "window" : 0.54
+                },
+                "family" : 0,
+                "model" : 9,
+                "name" : "Anchor",
+                "tail" : 0.43,
+                "tone" : 0.48,
+                "tune" : 0
+              },
+              {
+                "colour" : 0.39,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.16,
+                  "drive" : 0.18,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.21,
+                  "play" : 0,
+                  "reel" : 5,
+                  "response" : 0.48,
+                  "scan" : 0.65,
+                  "space" : 0.24,
+                  "texture" : 0.55,
+                  "width" : 0.38,
+                  "window" : 0.14
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Spoke",
+                "tail" : 0.39,
+                "tone" : 0.44,
+                "tune" : -3
+              },
+              {
+                "colour" : 0.32,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.25,
+                  "drive" : 0.06,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0,
+                  "play" : 0,
+                  "reel" : 0,
+                  "response" : 0.48,
+                  "scan" : 0.5,
+                  "space" : 0.16,
+                  "texture" : 0.29,
+                  "width" : 0.43,
+                  "window" : 0.54
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Needle",
+                "tail" : 0.2,
+                "tone" : 0.76,
+                "tune" : 4
+              },
+              {
+                "colour" : 0.68,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.27,
+                  "drive" : 0.08,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.27,
+                  "play" : 0,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.14,
+                  "space" : 0.35,
+                  "texture" : 0.49,
+                  "width" : 0.81,
+                  "window" : 0.3
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Sizzle",
+                "tail" : 0.63,
+                "tone" : 0.52,
+                "tune" : -5
+              },
+              {
+                "colour" : 0.15,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.32,
+                  "drive" : 0.33,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.27,
+                  "play" : 0,
+                  "reel" : 2,
+                  "response" : 0.48,
+                  "scan" : 0.92,
+                  "space" : 0.36,
+                  "texture" : 0.15,
+                  "width" : 0.25,
+                  "window" : 0.22
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Split rim",
+                "tail" : 0.23,
+                "tone" : 0.63,
+                "tune" : 8
+              },
+              {
+                "colour" : 0.18,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.24,
+                  "drive" : 0.18,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.39,
+                  "play" : 0,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.37,
+                  "space" : 0.24,
+                  "texture" : 0.67,
+                  "width" : 0.21,
+                  "window" : 0.47
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Keybed",
+                "tail" : 0.31,
+                "tone" : 0.33,
+                "tune" : -7
+              },
+              {
+                "colour" : 0.41,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.44,
+                  "drive" : 0.35,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.44,
+                  "play" : 0,
+                  "reel" : 5,
+                  "response" : 0.48,
+                  "scan" : 0.13,
+                  "space" : 0.27,
+                  "texture" : 0.77,
+                  "width" : 0.75,
+                  "window" : 0.29
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Oxide",
+                "tail" : 0.52,
+                "tone" : 0.23,
+                "tune" : -12
+              },
+              {
+                "colour" : 0.39,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.47,
+                  "drive" : 0.29,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.24,
+                  "play" : 4,
+                  "reel" : 3,
+                  "response" : 0.93,
+                  "scan" : 0.73,
+                  "space" : 0.17,
+                  "texture" : 0.77,
+                  "width" : 0.74,
+                  "window" : 0.16
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Fuse",
+                "tail" : 0.23,
+                "tone" : 0.92,
+                "tune" : 11
+              }
+            ]
+          },
+          "label" : "Break",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 9,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.8,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.5
+        },
+        "tone" : 0.5
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.69,
+          "design" : {
+            "attack" : 0.03,
+            "drift" : 0.47,
+            "drive" : 0.36,
+            "gate" : 3,
+            "harmony" : 0,
+            "layer" : 0.25,
+            "play" : 2,
+            "reel" : 4,
+            "response" : 0.34,
+            "scan" : 0.1,
+            "space" : 0.14,
+            "texture" : 0.55,
+            "width" : 0.59,
+            "window" : 0.68
+          },
+          "end" : 1,
+          "label" : "Hull",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 13,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.74,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.34
+        },
+        "tone" : 0.41
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.48,
+          "design" : {
+            "attack" : 0.11,
+            "drift" : 0.48,
+            "drive" : 0.09,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0.26,
+            "play" : 0,
+            "reel" : 2,
+            "response" : 0.48,
+            "scan" : 0.74,
+            "space" : 0.66,
+            "texture" : 0.42,
+            "width" : 0.83,
+            "window" : 0.63
+          },
+          "end" : 1,
+          "label" : "Wick",
+          "pan" : 0.11,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 16,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.55,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.44
+        },
+        "tone" : 0.39
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.44,
+          "design" : {
+            "attack" : 0.46,
+            "drift" : 0.38,
+            "drive" : 0.09,
+            "gate" : 14,
+            "harmony" : 4,
+            "layer" : 0.52,
+            "play" : 1,
+            "reel" : 0,
+            "response" : 0.48,
+            "scan" : 0.66,
+            "space" : 0.82,
+            "texture" : 0.34,
+            "width" : 0.77,
+            "window" : 0.96
+          },
+          "end" : 1,
+          "label" : "Littoral",
+          "pan" : -0.07,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 17,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.51,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.57
+        },
+        "tone" : 0.29
+      }
+    ],
+    [
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.5,
+          "design" : {
+            "attack" : 0,
+            "drift" : 0.32,
+            "drive" : 0.19,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0,
+            "play" : 0,
+            "reel" : 0,
+            "response" : 0.52,
+            "scan" : 0.5,
+            "space" : 0.18,
+            "texture" : 0.46,
+            "width" : 0.64,
+            "window" : 0.58
+          },
+          "end" : 1,
+          "kit" : {
+            "name" : "Break",
+            "slots" : [
+              {
+                "colour" : 0.35,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.04,
+                  "drive" : 0.24,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0,
+                  "play" : 0,
+                  "reel" : 0,
+                  "response" : 0.48,
+                  "scan" : 0.5,
+                  "space" : 0.04,
+                  "texture" : 0.38,
+                  "width" : 0,
+                  "window" : 0.54
+                },
+                "family" : 0,
+                "model" : 9,
+                "name" : "Anchor",
+                "tail" : 0.43,
+                "tone" : 0.48,
+                "tune" : 0
+              },
+              {
+                "colour" : 0.39,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.16,
+                  "drive" : 0.18,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.21,
+                  "play" : 0,
+                  "reel" : 5,
+                  "response" : 0.48,
+                  "scan" : 0.65,
+                  "space" : 0.24,
+                  "texture" : 0.55,
+                  "width" : 0.38,
+                  "window" : 0.14
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Spoke",
+                "tail" : 0.39,
+                "tone" : 0.44,
+                "tune" : -3
+              },
+              {
+                "colour" : 0.32,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.25,
+                  "drive" : 0.06,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0,
+                  "play" : 0,
+                  "reel" : 0,
+                  "response" : 0.48,
+                  "scan" : 0.5,
+                  "space" : 0.16,
+                  "texture" : 0.29,
+                  "width" : 0.43,
+                  "window" : 0.54
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Needle",
+                "tail" : 0.2,
+                "tone" : 0.76,
+                "tune" : 4
+              },
+              {
+                "colour" : 0.68,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.27,
+                  "drive" : 0.08,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.27,
+                  "play" : 0,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.14,
+                  "space" : 0.35,
+                  "texture" : 0.49,
+                  "width" : 0.81,
+                  "window" : 0.3
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Sizzle",
+                "tail" : 0.63,
+                "tone" : 0.52,
+                "tune" : -5
+              },
+              {
+                "colour" : 0.15,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.32,
+                  "drive" : 0.33,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.27,
+                  "play" : 0,
+                  "reel" : 2,
+                  "response" : 0.48,
+                  "scan" : 0.92,
+                  "space" : 0.36,
+                  "texture" : 0.15,
+                  "width" : 0.25,
+                  "window" : 0.22
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Split rim",
+                "tail" : 0.23,
+                "tone" : 0.63,
+                "tune" : 8
+              },
+              {
+                "colour" : 0.18,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.24,
+                  "drive" : 0.18,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.39,
+                  "play" : 0,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.37,
+                  "space" : 0.24,
+                  "texture" : 0.67,
+                  "width" : 0.21,
+                  "window" : 0.47
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Keybed",
+                "tail" : 0.31,
+                "tone" : 0.33,
+                "tune" : -7
+              },
+              {
+                "colour" : 0.41,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.44,
+                  "drive" : 0.35,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.44,
+                  "play" : 0,
+                  "reel" : 5,
+                  "response" : 0.48,
+                  "scan" : 0.13,
+                  "space" : 0.27,
+                  "texture" : 0.77,
+                  "width" : 0.75,
+                  "window" : 0.29
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Oxide",
+                "tail" : 0.52,
+                "tone" : 0.23,
+                "tune" : -12
+              },
+              {
+                "colour" : 0.39,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.47,
+                  "drive" : 0.29,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.24,
+                  "play" : 4,
+                  "reel" : 3,
+                  "response" : 0.93,
+                  "scan" : 0.73,
+                  "space" : 0.17,
+                  "texture" : 0.77,
+                  "width" : 0.74,
+                  "window" : 0.16
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Fuse",
+                "tail" : 0.23,
+                "tone" : 0.92,
+                "tune" : 11
+              }
+            ]
+          },
+          "label" : "Break",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 9,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.8,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.5
+        },
+        "tone" : 0.5
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.69,
+          "design" : {
+            "attack" : 0.03,
+            "drift" : 0.47,
+            "drive" : 0.36,
+            "gate" : 3,
+            "harmony" : 0,
+            "layer" : 0.25,
+            "play" : 2,
+            "reel" : 4,
+            "response" : 0.34,
+            "scan" : 0.1,
+            "space" : 0.14,
+            "texture" : 0.55,
+            "width" : 0.59,
+            "window" : 0.68
+          },
+          "end" : 1,
+          "label" : "Hull",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 13,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.74,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.34
+        },
+        "tone" : 0.41
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.48,
+          "design" : {
+            "attack" : 0.11,
+            "drift" : 0.48,
+            "drive" : 0.09,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0.26,
+            "play" : 0,
+            "reel" : 2,
+            "response" : 0.48,
+            "scan" : 0.74,
+            "space" : 0.66,
+            "texture" : 0.42,
+            "width" : 0.83,
+            "window" : 0.63
+          },
+          "end" : 1,
+          "label" : "Wick",
+          "pan" : 0.11,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 16,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.55,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.44
+        },
+        "tone" : 0.39
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.44,
+          "design" : {
+            "attack" : 0.46,
+            "drift" : 0.38,
+            "drive" : 0.09,
+            "gate" : 14,
+            "harmony" : 4,
+            "layer" : 0.52,
+            "play" : 1,
+            "reel" : 0,
+            "response" : 0.48,
+            "scan" : 0.66,
+            "space" : 0.82,
+            "texture" : 0.34,
+            "width" : 0.77,
+            "window" : 0.96
+          },
+          "end" : 1,
+          "label" : "Littoral",
+          "pan" : -0.07,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 17,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.51,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.57
+        },
+        "tone" : 0.29
+      }
+    ],
+    [
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.5,
+          "design" : {
+            "attack" : 0,
+            "drift" : 0.32,
+            "drive" : 0.19,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0,
+            "play" : 0,
+            "reel" : 0,
+            "response" : 0.52,
+            "scan" : 0.5,
+            "space" : 0.18,
+            "texture" : 0.46,
+            "width" : 0.64,
+            "window" : 0.58
+          },
+          "end" : 1,
+          "kit" : {
+            "name" : "Break",
+            "slots" : [
+              {
+                "colour" : 0.35,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.04,
+                  "drive" : 0.24,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0,
+                  "play" : 0,
+                  "reel" : 0,
+                  "response" : 0.48,
+                  "scan" : 0.5,
+                  "space" : 0.04,
+                  "texture" : 0.38,
+                  "width" : 0,
+                  "window" : 0.54
+                },
+                "family" : 0,
+                "model" : 9,
+                "name" : "Anchor",
+                "tail" : 0.43,
+                "tone" : 0.48,
+                "tune" : 0
+              },
+              {
+                "colour" : 0.39,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.16,
+                  "drive" : 0.18,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.21,
+                  "play" : 0,
+                  "reel" : 5,
+                  "response" : 0.48,
+                  "scan" : 0.65,
+                  "space" : 0.24,
+                  "texture" : 0.55,
+                  "width" : 0.38,
+                  "window" : 0.14
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Spoke",
+                "tail" : 0.39,
+                "tone" : 0.44,
+                "tune" : -3
+              },
+              {
+                "colour" : 0.32,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.25,
+                  "drive" : 0.06,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0,
+                  "play" : 0,
+                  "reel" : 0,
+                  "response" : 0.48,
+                  "scan" : 0.5,
+                  "space" : 0.16,
+                  "texture" : 0.29,
+                  "width" : 0.43,
+                  "window" : 0.54
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Needle",
+                "tail" : 0.2,
+                "tone" : 0.76,
+                "tune" : 4
+              },
+              {
+                "colour" : 0.68,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.27,
+                  "drive" : 0.08,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.27,
+                  "play" : 0,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.14,
+                  "space" : 0.35,
+                  "texture" : 0.49,
+                  "width" : 0.81,
+                  "window" : 0.3
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Sizzle",
+                "tail" : 0.63,
+                "tone" : 0.52,
+                "tune" : -5
+              },
+              {
+                "colour" : 0.15,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.32,
+                  "drive" : 0.33,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.27,
+                  "play" : 0,
+                  "reel" : 2,
+                  "response" : 0.48,
+                  "scan" : 0.92,
+                  "space" : 0.36,
+                  "texture" : 0.15,
+                  "width" : 0.25,
+                  "window" : 0.22
+                },
+                "family" : 0,
+                "model" : 10,
+                "name" : "Split rim",
+                "tail" : 0.23,
+                "tone" : 0.63,
+                "tune" : 8
+              },
+              {
+                "colour" : 0.18,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.24,
+                  "drive" : 0.18,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.39,
+                  "play" : 0,
+                  "reel" : 3,
+                  "response" : 0.48,
+                  "scan" : 0.37,
+                  "space" : 0.24,
+                  "texture" : 0.67,
+                  "width" : 0.21,
+                  "window" : 0.47
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Keybed",
+                "tail" : 0.31,
+                "tone" : 0.33,
+                "tune" : -7
+              },
+              {
+                "colour" : 0.41,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.44,
+                  "drive" : 0.35,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.44,
+                  "play" : 0,
+                  "reel" : 5,
+                  "response" : 0.48,
+                  "scan" : 0.13,
+                  "space" : 0.27,
+                  "texture" : 0.77,
+                  "width" : 0.75,
+                  "window" : 0.29
+                },
+                "family" : 0,
+                "model" : 11,
+                "name" : "Oxide",
+                "tail" : 0.52,
+                "tone" : 0.23,
+                "tune" : -12
+              },
+              {
+                "colour" : 0.39,
+                "design" : {
+                  "attack" : 0,
+                  "drift" : 0.47,
+                  "drive" : 0.29,
+                  "gate" : 4,
+                  "harmony" : 0,
+                  "layer" : 0.24,
+                  "play" : 4,
+                  "reel" : 3,
+                  "response" : 0.93,
+                  "scan" : 0.73,
+                  "space" : 0.17,
+                  "texture" : 0.77,
+                  "width" : 0.74,
+                  "window" : 0.16
+                },
+                "family" : 0,
+                "model" : 12,
+                "name" : "Fuse",
+                "tail" : 0.23,
+                "tone" : 0.92,
+                "tune" : 11
+              }
+            ]
+          },
+          "label" : "Break",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 9,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.8,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.5
+        },
+        "tone" : 0.5
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.69,
+          "design" : {
+            "attack" : 0.03,
+            "drift" : 0.47,
+            "drive" : 0.36,
+            "gate" : 3,
+            "harmony" : 0,
+            "layer" : 0.25,
+            "play" : 2,
+            "reel" : 4,
+            "response" : 0.34,
+            "scan" : 0.1,
+            "space" : 0.14,
+            "texture" : 0.55,
+            "width" : 0.59,
+            "window" : 0.68
+          },
+          "end" : 1,
+          "label" : "Hull",
+          "pan" : 0,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 13,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.74,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.34
+        },
+        "tone" : 0.41
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.48,
+          "design" : {
+            "attack" : 0.11,
+            "drift" : 0.48,
+            "drive" : 0.09,
+            "gate" : 4,
+            "harmony" : 0,
+            "layer" : 0.26,
+            "play" : 0,
+            "reel" : 2,
+            "response" : 0.48,
+            "scan" : 0.74,
+            "space" : 0.66,
+            "texture" : 0.42,
+            "width" : 0.83,
+            "window" : 0.63
+          },
+          "end" : 1,
+          "label" : "Wick",
+          "pan" : 0.11,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 16,
+          "start" : 0,
+          "tune" : 0
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.55,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.44
+        },
+        "tone" : 0.39
+      },
+      {
+        "bits" : 0,
+        "length" : 16,
+        "locks" : {
+
+        },
+        "patch" : {
+          "colour" : 0.44,
+          "design" : {
+            "attack" : 0.46,
+            "drift" : 0.38,
+            "drive" : 0.09,
+            "gate" : 14,
+            "harmony" : 4,
+            "layer" : 0.52,
+            "play" : 1,
+            "reel" : 0,
+            "response" : 0.48,
+            "scan" : 0.66,
+            "space" : 0.82,
+            "texture" : 0.34,
+            "width" : 0.77,
+            "window" : 0.96
+          },
+          "end" : 1,
+          "label" : "Littoral",
+          "pan" : -0.07,
+          "pinned" : false,
+          "reverse" : false,
+          "slices" : 1,
+          "sound" : 17,
+          "start" : 0,
+          "tune" : -12
+        },
+        "shift" : 0,
+        "sound" : {
+          "contour" : 0,
+          "delay" : 0,
+          "gain" : 0.51,
+          "muted" : false,
+          "rule" : 0,
+          "source" : 0,
+          "tail" : 0.57
+        },
+        "tone" : 0.29
+      }
+    ]
+  ],
+  "title" : "Jetty",
+  "version" : 4,
+  "volume" : 0.72
+}
