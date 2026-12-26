@@ -1,5 +1,7 @@
 # Silmarillion Studio
 
+[Open Studio](https://jaimeortegaxyz.github.io/silmarillion/studio/) or [download the course](https://github.com/JaimeOrtegaxyz/silmarillion/releases/tag/studio-v1). For changes to the lessons or voice, see [how to regenerate the course](../Video/Course/README.md).
+
 The site lives at `/silmarillion/studio/` on GitHub project Pages. All player paths are relative so it can also run at `/studio/` on a custom domain. `#04/10` opens chapter 4 at step 10. The site needs no server-side code, fonts, analytics or third-party player.
 
 ## Preview
@@ -16,6 +18,8 @@ open build/pages/studio/index.html
 The generator reads the chapter markers in the eleven movies and the transcript, subtitles and sketches in the practice pack. It encodes the picture once per chapter and pairs it with each soundtrack separately for browsers without audio track selection. Existing web videos are reused unless their source movie is newer. For a fresh encode use `--output build/pages-clean`.
 
 For HTTP testing serve `build/pages/` and visit `/studio/`. Local file previews resolve both large downloads from the default build tree. HTTP previews and production link to the corresponding release assets. Some browsers restrict local WebVTT files. The step transcript works offline.
+
+For seeking and switching soundtracks, use a server that supports byte ranges. A matching `If-Range` validator must return 206 with the requested bytes, not an empty 304. To refresh the README screenshot, open chapter 3 near 1:27 at 1120 CSS pixels wide. Capture the page from the header through the sketch links at 2× resolution, trimming the outer margins. Save it as `docs/studio.png`.
 
 ## Publish
 

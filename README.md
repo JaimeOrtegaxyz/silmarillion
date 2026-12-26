@@ -5,11 +5,13 @@
 
 A four-pad instrument for writing electronic music on a Mac trackpad. A pad can be a whole drum kit, a sliding bass, a chord that takes several bars to open, or a way of playing fragments of another pad. Each one has its own pattern. Everything runs locally. The only audio Silmarillion records is its own output.
 
-![Silmarillion with the built-in piece Inlet open: four pads, a step grid and the sound inspector](docs/silmarillion.png)
+## Learn Silmarillion in 11 short videos
 
-## Learn in Studio
+**[Open Studio](https://jaimeortegaxyz.github.io/silmarillion/studio/)** · [Write your first beat](https://jaimeortegaxyz.github.io/silmarillion/studio/#03) · [Download the practice files](https://github.com/JaimeOrtegaxyz/silmarillion/releases/download/studio-v1/Practice.zip)
 
-[Open Silmarillion Studio](https://jaimeortegaxyz.github.io/silmarillion/studio/) to follow one piece from a blank grid to a finished arrangement. Watch all 50 minutes or jump to [writing your first beat](https://jaimeortegaxyz.github.io/silmarillion/studio/#03). Each chapter includes an instrument-only version and an editable sketch.
+Build a track from a blank grid to a finished arrangement. Follow all 50 minutes or pick a chapter, open its sketch on your Mac and play along. Switch off the narration to hear just the instrument.
+
+[![Studio showing how to layer a hi-hat over the kick, with the chapter list and editable sketches](docs/studio.png)](https://jaimeortegaxyz.github.io/silmarillion/studio/#03/5)
 
 ## Build and open
 
@@ -25,6 +27,8 @@ open build/Silmarillion.app
 The app bundles its sound bank and both example sketches. You can also [render the demos locally](#render-the-demos).
 
 ## Start playing
+
+![Silmarillion with the built-in piece Inlet open: four pads, a step grid and the sound inspector](docs/silmarillion.png)
 
 1. Press **Space** to play **Inlet**. If a previous session opened, choose **Inlet** from the top menu first. Leave **Chain** on to hear all four sections. The Q pad plays an entire kit. Press **A S D F G H J K** to hear its eight sounds.
 2. Click the small **W** keycap, then **Y**. Try a different bass phrase with the arrow keys. Move **Density** and **Variation**. **O** switches between the new idea and the original. Press **Return** to keep it or **Esc** to go back.
@@ -146,6 +150,8 @@ python3 Tests/check_exports.py
 The bank script renders each sound into `build/Sounds`. The render script creates example exports under `build/Studies`. The independent Python reader checks the WAVs, stem sum, MIDI note pairing and lengths.
 
 ## Render the demos
+
+To rebuild the course, see [Recording and narration](Video/Course/README.md). To rebuild just the player from the published videos, see [Studio](studio/README.md).
 
 The walkthroughs render the instrument’s interface and audio offscreen in a graphical Mac login. They never capture your desktop. Video rendering requires FFmpeg with libx264.
 
