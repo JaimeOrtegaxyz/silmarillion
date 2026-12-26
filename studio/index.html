@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn to play Silmarillion on a Mac. Build a beat, write parts, perform and export a piece in eleven short videos.">
+  <title>Silmarillion Studio</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="course.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="logo.svg" width="146" height="24" alt="Silmarillion"> Studio</h1>
+    <nav aria-label="Resources">
+      <a href="https://github.com/JaimeOrtegaxyz/silmarillion#build-and-open">Get the app ↗</a>
+      <a class="control" id="practice" href="https://github.com/JaimeOrtegaxyz/silmarillion/releases/download/studio-v1/Practice.zip">Practice files ↓</a>
+    </nav>
+  </header>
+  <noscript>Enable JavaScript to choose a chapter, or <a href="https://github.com/JaimeOrtegaxyz/silmarillion/releases/tag/studio-v1">download the videos</a>.</noscript>
+  <main>
+    <section aria-labelledby="title">
+      <div class="toolbar">
+        <h2 id="title"></h2>
+        <div class="mode" role="group" aria-label="Soundtrack">
+          <button type="button" aria-pressed="true" id="voice">Narrated</button>
+          <button type="button" aria-pressed="false" id="music">Instrument only</button>
+        </div>
+      </div>
+      <video controls playsinline preload="metadata" aria-labelledby="title">
+        <track kind="captions" srclang="en" label="English">
+      </video>
+      <p id="error" role="alert" hidden>Playback failed. <a id="fallback" download>Download this chapter</a>.</p>
+      <div id="steps" role="group" aria-label="Jump to a step"></div>
+      <div class="step-heading">
+        <h3 id="step"></h3>
+        <button type="button" class="control" id="next" hidden></button>
+      </div>
+      <p id="words"></p>
+      <div class="sketches">
+        <span>Open in Silmarillion</span>
+        <a id="start" download>Starting sketch ↓</a>
+        <a id="result" download>Chapter sketch ↓</a>
+      </div>
+    </section>
+    <aside aria-label="Course">
+      <div class="toolbar"><h2>Chapters</h2><span class="time">50:00</span></div>
+      <nav id="chapters" aria-label="Chapters"></nav>
+      <a id="full" href="https://github.com/JaimeOrtegaxyz/silmarillion/releases/download/studio-v1/Silmarillion.mp4">Download full course <span>562 MB ↓</span></a>
+    </aside>
+  </main>
+</body>
+</html>

@@ -7,6 +7,10 @@ A four-pad instrument for writing electronic music on a Mac trackpad. A pad can 
 
 ![Silmarillion with the built-in piece Inlet open: four pads, a step grid and the sound inspector](docs/silmarillion.png)
 
+## Learn in Studio
+
+[Open Silmarillion Studio](https://jaimeortegaxyz.github.io/silmarillion/studio/) to follow one piece from a blank grid to a finished arrangement. Watch all 50 minutes or jump to [writing your first beat](https://jaimeortegaxyz.github.io/silmarillion/studio/#03). Each chapter includes an instrument-only version and an editable sketch.
+
 ## Build and open
 
 Silmarillion requires macOS 14 or later and Xcode Command Line Tools.
