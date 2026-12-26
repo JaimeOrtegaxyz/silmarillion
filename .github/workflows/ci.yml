@@ -3,27 +3,94 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: &no-app-code
+      - '**.md'
+      - 'docs/**'
+      - 'studio/**'
+      - 'Video/**'
+      - .github/workflows/studio.yml
   pull_request:
+    paths-ignore: *no-app-code
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
+  # GitHub drops a Mac job after 15 minutes when it has no Mac free, and emails
+  # whoever pushed. So a Linux job asks for the Mac, retries when none comes,
+  # and fails only when the build or a test does.
   build-test:
     name: Build and test
-    runs-on: macos-15
-    timeout-minutes: 20
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      actions: write
+      statuses: write
     steps:
-      - uses: actions/checkout@v6
-      - name: Swift version
-        run: swift --version
-      - name: Build
-        run: ./build.sh
-      - name: Self-test
-        run: build/Silmarillion.app/Contents/MacOS/Silmarillion --test
-      - name: Engine stress test
-        run: ./Tests/stress.sh
+      - name: Build and test on a Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: repos/${{ github.repository }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          SHA: ${{ github.sha }}
+          STATUS_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          POLL: 15
+          MAX_QUEUE: 1200
+          GIVE_UP: 18000
+        run: |
+          api() {
+            local out n
+            for n in 1 2 3 4 5; do
+              if out=$(gh api "$@"); then printf '%s\n' "$out"; return 0; fi
+              sleep $((n * POLL))
+            done
+            return 1
+          }
+          mark() {
+            api "$REPO/statuses/$STATUS_SHA" -f context='Mac build' -f state="$1" -f description="$2" >/dev/null || true
+          }
+
+          runner=macos-15-intel
+          while [ "$SECONDS" -lt "$GIVE_UP" ]; do
+            echo "Asking for $runner"
+            if id=$(api "$REPO/actions/workflows/mac.yml/dispatches" -f ref="$BRANCH" \
+              -f "inputs[runner]=$runner" -f "inputs[sha]=$SHA" -F return_run_details=true --jq .workflow_run_id); then
+              echo "https://github.com/${REPO#repos/}/actions/runs/$id"
+              asked=$SECONDS
+              state=
+              while [ "${state%% *}" != completed ]; do
+                sleep "$POLL"
+                state=$(api "$REPO/actions/runs/$id" --jq '"\(.status) \(.conclusion)"') || state=
+                if [ "$state" = "queued null" ] && [ $((SECONDS - asked)) -gt "$MAX_QUEUE" ]; then
+                  gh api -X POST "$REPO/actions/runs/$id/cancel" >/dev/null || true
+                fi
+              done
+              if [ "$state" = "completed success" ]; then
+                mark success "Passed on $runner"
+                echo "Passed on $runner"
+                exit 0
+              fi
+              broken=$(api "$REPO/actions/runs/$id/jobs" --jq '[.jobs[].steps[]?
+                | select(.name == "Build" or .name == "Self-test" or .name == "Engine stress test")
+                | select(.conclusion == "failure" or .conclusion == "cancelled") | .name] | join(", ")') || broken=
+              if [ -n "$broken" ]; then
+                echo "::error::$broken failed on $runner: https://github.com/${REPO#repos/}/actions/runs/$id"
+                exit 1
+              fi
+              echo "No usable Mac, trying again"
+              gh api -X DELETE "$REPO/actions/runs/$id" >/dev/null || true
+            fi
+            if [ "$runner" = macos-15-intel ]; then runner=macos-15; else runner=macos-15-intel; fi
+            sleep "$POLL"
+          done
+          mark pending "Not tested: GitHub had no Mac free"
+          echo "::warning::Not tested. GitHub had no Mac free for 5 hours. Re-run this job to try again."
+
+  # Pull requests from forks get a read-only token, so they can't start a run.
+  fork:
+    name: Build and test (fork)
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+    uses: ./.github/workflows/mac.yml
+    with:
+      sha: ${{ github.sha }}
